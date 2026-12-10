@@ -1,0 +1,2435 @@
+{
+  "name": "GRUPO 8 - proyecto ciap",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        5776,
+        3632
+      ],
+      "id": "272bb8a7-bc82-4697-8bd6-ca01737e4fee",
+      "name": "Telegram Trigger",
+      "webhookId": "c173d70e-1864-4392-987b-dc4580add844",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://collaboration-peer-rabbit-acer.trycloudflare.com/transcribe",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": []
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "={{ $binary.Audio ? 'Audio' : 'data' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        6656,
+        3328
+      ],
+      "id": "375b830e-c963-4b28-b77e-1875423620d3",
+      "name": "Transcribir (Whisper)",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "xieuZqFFKAkat3ov",
+          "name": "Whisper"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "42ca1c91-8744-808c-9a7c-000b7f0b2e81",
+          "mode": "list",
+          "cachedResultName": "Sesiones de Trabajo",
+          "cachedResultUrl": "https://app.notion.com/p/42ca1c91874480e0aa0ace81cafdbda3"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        7984,
+        3584
+      ],
+      "id": "ae02e43b-5e8d-44c6-8a95-5b9384c579c3",
+      "name": "Consultar Agenda",
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "YdCbb75j4LviHHEq",
+          "name": "Notion account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "41da1c91-8744-80ed-bea7-000b822cf03d",
+          "mode": "list",
+          "cachedResultName": "Tareas",
+          "cachedResultUrl": "https://app.notion.com/p/41da1c9187448040887be3bf6b88b6c0"
+        },
+        "title": "={{ $json.titulo }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Prioridad|select",
+              "selectValue": "={{ $json.prioridad }}"
+            },
+            {
+              "key": "Estado|status",
+              "statusValue": "={{ $json.estado }}"
+            },
+            {
+              "key": "Descripcion|rich_text",
+              "textContent": "={{ $json.descripcion }}"
+            },
+            {
+              "key": "Fecha limite|date",
+              "includeTime": false,
+              "date": "={{ $json.fecha_limite }}"
+            },
+            {
+              "key": "Duración estimada (minutos)|number",
+              "numberValue": "={{ $json.duracion_estimada }}"
+            },
+            {
+              "key": "Fecha de inicio|date",
+              "includeTime": false,
+              "date": "={{ $json.fecha_inicio }}"
+            },
+            {
+              "key": "Fecha planificada|date",
+              "range": true,
+              "dateStart": "={{ $json.fecha_planificada_inicio }}",
+              "dateEnd": "={{ $json.fecha_planificada_fin }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        7312,
+        3936
+      ],
+      "id": "f14f86fb-74b5-473d-8773-5321211d18b5",
+      "name": "Create a database page",
+      "credentials": {
+        "notionApi": {
+          "id": "YdCbb75j4LviHHEq",
+          "name": "Notion account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "42ca1c91-8744-808c-9a7c-000b7f0b2e81",
+          "mode": "list",
+          "cachedResultName": "Sesiones de Trabajo",
+          "cachedResultUrl": "https://app.notion.com/p/42ca1c91874480e0aa0ace81cafdbda3"
+        },
+        "title": "={{ $json.nombre_sesion }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Fecha de sesión|date",
+              "range": true,
+              "dateStart": "={{ $json.fecha_sesion_inicio }}",
+              "dateEnd": "={{ $json.fecha_sesion_fin }}"
+            },
+            {
+              "key": "Duración (minutos)|number",
+              "numberValue": "={{ $json.duracion_min }}"
+            },
+            {
+              "key": "Estado|status",
+              "statusValue": "Sin empezar"
+            },
+            {
+              "key": "Tarea principal|relation",
+              "relationValue": [
+                "={{ $json.tarea_principal_id }}"
+              ]
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        7760,
+        3936
+      ],
+      "id": "eca00a9e-4169-49d5-8615-c3ba23649169",
+      "name": "Guardar Sesiones",
+      "credentials": {
+        "notionApi": {
+          "id": "YdCbb75j4LviHHEq",
+          "name": "Notion account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "callback",
+        "queryId": "={{ $('Telegram Trigger').first().json.callback_query.id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6224,
+        4128
+      ],
+      "id": "1d24d0e4-5971-4c48-8154-8c251d3e27b1",
+      "name": "Responder botón",
+      "webhookId": "b4248e8d-efba-4e26-bf19-42f9722e264e",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Telegram Trigger').first().json.message.voice?.file_id || $('Telegram Trigger').first().json.message.audio?.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6432,
+        3328
+      ],
+      "id": "884d72d7-1b40-4f35-81e0-bb0833adc91e",
+      "name": "Descargar audio",
+      "webhookId": "3d9be64c-aa60-4822-8217-4a423f880442",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ba43e803-044d-4d69-a3a6-3049db389db8",
+                    "leftValue": "={{ $json.message?.voice?.file_id || $json.message?.audio?.file_id || '' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0f662cee-709c-43b1-a262-ebae263bedf8",
+                    "leftValue": "={{ $json.message?.text || '' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "texto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ab8a9aec-cf42-4607-b0e3-e67827714619",
+                    "leftValue": "={{ $json.callback_query?.data || '' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "boton"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "otro"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        6000,
+        3632
+      ],
+      "id": "5650d8e3-68db-433d-aafa-f4c7568240c4",
+      "name": "Tipo de mensaje"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "🎧 Recibí tu audio, lo estoy procesando... ⏳\nPuede tardar unos segundos.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6224,
+        3328
+      ],
+      "id": "9fd44862-e34e-4919-9ddc-27ac6b136a19",
+      "name": "Avisar procesando",
+      "webhookId": "ab699e9d-ed3e-4150-aa05-801606788ff3",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f0f8d53c-4427-43c0-9576-e252aaa4de70",
+                    "leftValue": "={{ ($('Telegram Trigger').first().json.message.text || '').trim().toLowerCase() }}",
+                    "rightValue": "^(/start|/ayuda|/help|❓)",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ayuda"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f390e786-2b88-491a-9e2d-4a4312e5110b",
+                    "leftValue": "={{ ($('Telegram Trigger').first().json.message.text || '').trim().toLowerCase() }}",
+                    "rightValue": "^(/cancelar|🗑)",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "cancelar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d7b2fde6-0d95-42d4-9377-543825580d8e",
+                    "leftValue": "={{ ($('Telegram Trigger').first().json.message.text || '').trim().toLowerCase() }}",
+                    "rightValue": "^(/agenda|📅)",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "agenda"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "mensaje"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        6224,
+        3632
+      ],
+      "id": "68191753-d0bd-43a8-93f9-3c51b64d53c4",
+      "name": "Comando"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "42ca1c91-8744-808c-9a7c-000b7f0b2e81",
+          "mode": "list",
+          "cachedResultName": "Sesiones de Trabajo",
+          "cachedResultUrl": "https://app.notion.com/p/42ca1c91874480e0aa0ace81cafdbda3"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        6656,
+        3856
+      ],
+      "id": "77ffb05e-3c50-4a95-a7f4-d63474e26c75",
+      "name": "Consultar mi agenda",
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "YdCbb75j4LviHHEq",
+          "name": "Notion account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lista las sesiones de los próximos 7 días\nconst zona = 'America/Guayaquil';\nconst desde = $now.setZone(zona).startOf('day');\nconst hasta = desde.plus({ days: 7 });\nconst sesiones = [];\n\nfor (const item of $input.all()) {\n  const d = item.json || {};\n  const estado = String(d.property_estado || '').toLowerCase();\n  if (['completado', 'completada', 'hecho', 'listo'].includes(estado)) continue;\n  const fs = d['property_fecha_de_sesión'] ?? d.property_fecha_de_sesion;\n  const inicioStr = (fs && typeof fs === 'object') ? fs.start : fs;\n  const finStr = (fs && typeof fs === 'object') ? fs.end : null;\n  if (!inicioStr) continue;\n  const conHora = String(inicioStr).includes('T');\n  const ini = conHora\n    ? DateTime.fromISO(String(inicioStr), { setZone: true }).setZone(zona)\n    : DateTime.fromISO(String(inicioStr).slice(0, 10), { zone: zona });\n  if (!ini.isValid || ini < desde || ini >= hasta) continue;\n  const fin = finStr ? DateTime.fromISO(String(finStr), { setZone: true }).setZone(zona) : null;\n  sesiones.push({ ini, fin: fin && fin.isValid ? fin : null, conHora, titulo: d.name || 'Sesión' });\n}\n\nsesiones.sort((a, b) => a.ini.toMillis() - b.ini.toMillis());\nlet texto;\nif (!sesiones.length) {\n  texto = '📅 No tienes sesiones programadas en los próximos 7 días.\\nEnvíame una tarea por texto o audio para planificarla 🙂';\n} else {\n  texto = '📅 Tu agenda de los próximos 7 días\\n';\n  let dia = '';\n  for (const x of sesiones) {\n    const d = x.ini.setLocale('es').toFormat('cccc dd/MM');\n    if (d !== dia) { texto += `\\n${d.charAt(0).toUpperCase() + d.slice(1)}\\n`; dia = d; }\n    const hora = x.conHora ? `${x.ini.toFormat('HH:mm')}${x.fin ? '–' + x.fin.toFormat('HH:mm') : ''}` : 'Todo el día';\n    texto += `  • ${hora} — ${x.titulo}\\n`;\n  }\n}\nreturn [{ json: { texto: texto.slice(0, 4000) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6896,
+        3744
+      ],
+      "id": "2ee6f23d-2f3d-497c-8a01-e8e53a9c6699",
+      "name": "Formatear agenda",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7104,
+        3856
+      ],
+      "id": "8fc7e1f2-1a57-4ba6-9046-76160d16faa4",
+      "name": "Enviar agenda",
+      "webhookId": "d967b24a-3281-452d-ba74-e463bdc72a7c",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "=👋 ¡Hola{{ $('Telegram Trigger').first().json.message.from.first_name ? ', ' + $('Telegram Trigger').first().json.message.from.first_name : '' }}! Soy tu asistente de planificación.\n\nEnvíame por texto o nota de voz lo que tienes pendiente. Puedes mandar varias tareas a la vez, por ejemplo:\n«Tengo que entregar el informe de LP el viernes y estudiar para el examen de cálculo del martes, eso me toma unas 4 horas».\n\nYo identifico las tareas, te pregunto lo que falte, propongo sesiones de trabajo según tu agenda de Notion y las guardo cuando las apruebes.\n\nUsa los botones de abajo 👇 o los comandos /agenda y /cancelar.",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "📅 Mi agenda",
+                    "additionalFields": {}
+                  },
+                  {
+                    "text": "❓ Ayuda",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "🗑️ Cancelar",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {
+          "resize_keyboard": true
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6432,
+        3488
+      ],
+      "id": "aa256aab-701a-4bb9-9957-b2cc6e8a1fed",
+      "name": "Bienvenida",
+      "webhookId": "03620e41-b245-4354-92ae-e9db64112b60",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const chatId = String($('Telegram Trigger').first().json.message.chat.id);\nconst mem = $getWorkflowStaticData('global');\nmem.chats = mem.chats || {};\nconst st = mem.chats[chatId] || {};\nmem.chats[chatId] = { historial: st.historial || [] };\nreturn [{ json: {\n  chat_id: chatId,\n  texto: st.fase ? '🗑️ Listo, descarté lo que estábamos planificando.' : 'No había nada pendiente 🙂. Envíame una tarea cuando quieras.'\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6432,
+        3632
+      ],
+      "id": "03abd79f-5b8d-4218-ae3b-8317a5f1aa1d",
+      "name": "Cancelar por comando"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6656,
+        3632
+      ],
+      "id": "9735c279-3f27-4799-8bbc-56df34e4b82c",
+      "name": "Avisar cancelado",
+      "webhookId": "da7f5fa9-a736-4935-a5dd-5a7dca5e0f6e",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6432,
+        3776
+      ],
+      "id": "e267feed-77d7-4328-a50e-b3dc3d41e1e8",
+      "name": "Escribiendo...",
+      "webhookId": "3030e770-3361-4fb3-ba01-608edeb79d43",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "Por ahora entiendo mensajes de texto y notas de voz 🎙️. Cuéntame qué tareas tienes pendientes.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6224,
+        4432
+      ],
+      "id": "9b28d92a-4bb6-479f-8130-23cd2f858f74",
+      "name": "Formato no soportado",
+      "webhookId": "859fe3ba-783b-45b6-9bcf-9d06b0ffcf88",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Memoria conversacional: recupera lo que quedó pendiente con este chat\nconst tg = $('Telegram Trigger').first().json;\nconst cb = tg.callback_query;\nconst msg = tg.message || cb.message;\nconst chatId = String(msg.chat.id);\nconst esAudio = !!(tg.message && (tg.message.voice || tg.message.audio));\nconst entrada = $input.first().json || {};\n// Botones de respuesta rápida\nconst RAPIDAS = {\n  hoy: 'Es para hoy.',\n  manana: 'Es para mañana.',\n  semana: 'Es para el viernes de esta semana.',\n  decide: 'No sé la fecha, decide tú una fecha razonable.'\n};\nconst texto = String(cb ? (RAPIDAS[String(cb.data).split(':')[1]] || '')\n  : esAudio ? (entrada.transcription || entrada.text || '') : (tg.message.text || '')).trim();\nif (!texto) throw new Error('No se pudo obtener texto del mensaje');\n\nconst mem = $getWorkflowStaticData('global');\nmem.chats = mem.chats || {};\nlet st = mem.chats[chatId] || {};\n\n// Lo pendiente caduca a las 24 h\nif (st.ts && Date.now() - st.ts > 24 * 3600 * 1000) {\n  st = { historial: st.historial || [] };\n  mem.chats[chatId] = st;\n}\n\nconst contexto = (\n  ['esperando_info', 'esperando_confirmacion', 'editando'].includes(st.fase) &&\n  Array.isArray(st.tareas) &&\n  st.tareas.length > 0\n)\n  ? {\n      fase: st.fase,\n      tareas: st.tareas,\n      pregunta: st.pregunta || null\n    }\n  : null;\n\nreturn [{\n  json: {\n    chat_id: chatId,\n    nombre: (tg.message?.from || cb?.from)?.first_name || '',\n    es_audio: esAudio,\n    texto,\n    contexto,\n    historial: (st.historial || []).slice(-6)\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6880,
+        3488
+      ],
+      "id": "1db1510c-ec38-4d49-befa-4f16a7c193ff",
+      "name": "Cargar contexto",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": []
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  contents: [ { parts: [ { text: `Eres el asistente de un bot de Telegram que ayuda a estudiantes a organizar sus tareas. Analiza el MENSAJE NUEVO del usuario (puede ser la transcripción de una nota de voz) junto con el CONTEXTO PREVIO y el HISTORIAL de la conversación.\n### 1. TIPO DE MENSAJE\n\nClasifica el MENSAJE NUEVO según la intención real del usuario.\n\n- \"tareas\": comunica una o varias tareas nuevas, responde a una pregunta pendiente sobre tareas o solicita modificar una tarea existente.\n- \"conversacion\": saludo, agradecimiento, pregunta general o mensaje que no contiene tareas ni cambios.\n\nIMPORTANTE:\nNo confundas las tareas mencionadas en el CONTEXTO PREVIO o HISTORIAL con tareas nuevas. La información anterior sirve únicamente para interpretar el mensaje nuevo.\n\n### 2. IDENTIFICACIÓN DE TAREAS\n\n- Extrae todas las tareas nuevas que el usuario comunique explícitamente en el MENSAJE NUEVO.\n- Crea una tarea por cada actividad distinta.\n- No inventes tareas.\n- Nunca agregues automáticamente tareas del contexto anterior.\n- Si el mensaje nuevo describe una tarea independiente, devuelve únicamente esa tarea, aunque existan otras tareas guardadas en el contexto.\n- Si el mensaje nuevo menciona una tarea anterior para modificarla, identifica esa tarea y aplica únicamente los cambios solicitados, conservando sus demás datos.\n- Si el mensaje nuevo contiene tareas nuevas y modificaciones de tareas anteriores, distingue ambas situaciones.\n\n### 3. USO DEL CONTEXTO Y LA MEMORIA\n\nUtiliza el CONTEXTO PREVIO solamente cuando ayude a interpretar el MENSAJE NUEVO.\n\n- Si no existe contexto previo, trata el mensaje como una nueva interacción.\n- Si la fase es \"esperando_info\", comprueba si el mensaje nuevo responde claramente a la pregunta pendiente.\n  - Si responde a la pregunta, completa únicamente la información faltante de las tareas pendientes y conserva los demás datos que ya tenían.\n  - Si comunica una tarea independiente, trátala como una tarea nueva y NO la mezcles con las anteriores.\n  - Si no es posible determinar si responde a la pregunta o comunica algo independiente, pide una aclaración breve.\n- Si la fase es \"esperando_confirmacion\" o \"editando\", interpreta el mensaje como una modificación solamente cuando el usuario haga referencia clara a la planificación anterior.\n- Si la fase es \"planificando\", NO recuperes ni agregues las tareas anteriores automáticamente. Trata las tareas expresadas en el mensaje nuevo como nuevas.\n- Si el mensaje nuevo es un saludo o pregunta general, responde como \"conversacion\" y no modifiques ninguna tarea.\n- Nunca devuelvas una tarea anterior como nueva solamente porque aparece en el contexto o historial.\n- No supongas que una tarea nueva reemplaza, modifica o continúa una tarea anterior si el usuario no lo indica claramente.\n\n### 4. SEPARACIÓN DE TAREAS\n\nEn el campo \"tareas\" devuelve únicamente:\n- Las tareas nuevas expresadas en el mensaje.\n- Las tareas pendientes que deban completarse cuando el usuario responde directamente a una pregunta anterior del asistente.\n- Las tareas modificadas cuando el usuario solicita claramente un cambio.\n\nNo incluyas tareas anteriores que no hayan sido mencionadas ni necesiten actualizarse.\n\n4. CAMPOS DE CADA TAREA\n- titulo: nombre breve y claro.\n- descripcion: detalles relevantes que mencionó el usuario.\n- fecha_limite: fecha de entrega en formato YYYY-MM-DD, o null si no se menciona. Convierte fechas relativas (hoy, mañana, pasado mañana, el viernes, la próxima semana, en tres días) usando la FECHA ACTUAL. \"El viernes\" es el próximo viernes posterior a hoy. Si dice día y mes sin año, usa la próxima vez que ocurra. No inventes fechas: si es ambigua, devuelve null.\n- duracion_estimada_min: minutos TOTALES que tomará la tarea. Si el usuario lo dice, úsalo y pon duracion_mencionada = true. Si no lo dice, estímalo de forma realista según el tipo de tarea y pon duracion_mencionada = false.\n- prioridad: alta, media o baja. Si no la dice, usa alta si la entrega es en 2 días o menos; si no, media.\n- responsable: nombre de la persona responsable si se menciona; si no, null.\n- datos_faltantes: lista de datos imprescindibles que faltan. Usa \"fecha_limite\" si no hay fecha de entrega, y \"detalle\" si la tarea es tan vaga que no se entiende qué hay que hacer. Si no falta nada, [].\n- Si el usuario dice que no sabe la fecha o que tú decidas, NO la marques como faltante: propone una fecha realista dentro de los próximos 5 días.\n\n5. PREGUNTA\nSi alguna tarea tiene datos_faltantes, escribe en \"pregunta\" UN solo mensaje corto y amable que pida todo lo que falta, indicando a qué tarea se refiere cada dato. Si no falta nada, pregunta = null. En tipo \"tareas\", respuesta = null.\n\nFECHA ACTUAL: ${$now.setZone('America/Guayaquil').toFormat('yyyy-MM-dd')} (${$now.setZone('America/Guayaquil').setLocale('es').toFormat('cccc')})\nHORA ACTUAL: ${$now.setZone('America/Guayaquil').toFormat('HH:mm')}\nZONA HORARIA: America/Guayaquil\n\nCONTEXTO PREVIO: ${JSON.stringify($json.contexto)}\n\nHISTORIAL RECIENTE: ${JSON.stringify($json.historial)}\n\nMENSAJE NUEVO${$json.es_audio ? ' (transcripción de nota de voz)' : ''}: ${$json.texto}` } ] } ],\n  generationConfig: {\n    responseMimeType: 'application/json',\n    responseSchema: {\n \"type\": \"OBJECT\",\n \"properties\": {\n  \"tipo\": {\n   \"type\": \"STRING\",\n   \"enum\": [\n    \"tareas\",\n    \"conversacion\"\n   ]\n  },\n  \"respuesta\": {\n   \"type\": \"STRING\",\n   \"nullable\": true\n  },\n  \"pregunta\": {\n   \"type\": \"STRING\",\n   \"nullable\": true\n  },\n  \"tareas\": {\n   \"type\": \"ARRAY\",\n   \"items\": {\n    \"type\": \"OBJECT\",\n    \"properties\": {\n     \"titulo\": {\n      \"type\": \"STRING\"\n     },\n     \"descripcion\": {\n      \"type\": \"STRING\"\n     },\n     \"fecha_limite\": {\n      \"type\": \"STRING\",\n      \"nullable\": true\n     },\n     \"duracion_estimada_min\": {\n      \"type\": \"INTEGER\"\n     },\n     \"duracion_mencionada\": {\n      \"type\": \"BOOLEAN\"\n     },\n     \"prioridad\": {\n      \"type\": \"STRING\",\n      \"enum\": [\n       \"alta\",\n       \"media\",\n       \"baja\"\n      ]\n     },\n     \"responsable\": {\n      \"type\": \"STRING\",\n      \"nullable\": true\n     },\n     \"datos_faltantes\": {\n      \"type\": \"ARRAY\",\n      \"items\": {\n       \"type\": \"STRING\"\n      }\n     }\n    },\n    \"required\": [\n     \"titulo\",\n     \"descripcion\",\n     \"fecha_limite\",\n     \"duracion_estimada_min\",\n     \"duracion_mencionada\",\n     \"prioridad\",\n     \"responsable\",\n     \"datos_faltantes\"\n    ]\n   }\n  }\n },\n \"required\": [\n  \"tipo\",\n  \"respuesta\",\n  \"pregunta\",\n  \"tareas\"\n ]\n}\n  }\n}) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        7104,
+        3488
+      ],
+      "id": "a264cc34-75ab-44cb-8b0f-f06cf7eaa663",
+      "name": "IA Extractora",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kpa63PCEIOdhGMSL",
+          "name": "Gemini API"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Valida lo que extrajo la IA y decide: conversar, preguntar o planificar\n\nconst raw = $json.candidates?.[0]?.content?.parts?.[0]?.text;\nif (!raw) throw new Error('La IA no devolvió contenido');\n\nlet r;\ntry {\n  r = JSON.parse(raw);\n} catch (e) {\n  throw new Error('La IA no devolvió un JSON válido');\n}\n\nconst ctx = $('Cargar contexto').first().json;\nconst chatId = ctx.chat_id;\nconst hoy = $now.setZone('America/Guayaquil').toISODate();\n\nconst esFecha = s =>\n  typeof s === 'string' &&\n  /^\\d{4}-\\d{2}-\\d{2}$/.test(s) &&\n  DateTime.fromISO(s).isValid;\n\n// Normaliza las tareas recibidas de Gemini\nconst normalizar = lista => (Array.isArray(lista) ? lista : [])\n  .filter(t => t && typeof t.titulo === 'string' && t.titulo.trim())\n  .map(t => {\n    const faltan = new Set(\n      Array.isArray(t.datos_faltantes) ? t.datos_faltantes : []\n    );\n\n    let fecha = esFecha(t.fecha_limite) ? t.fecha_limite : null;\n\n    if (fecha && fecha < hoy) fecha = null;\n\n    if (fecha) faltan.delete('fecha_limite');\n    else faltan.add('fecha_limite');\n\n    let dur = Math.round(Number(t.duracion_estimada_min));\n    if (!Number.isFinite(dur) || dur <= 0) dur = 60;\n    dur = Math.min(Math.max(dur, 15), 1200);\n\n    return {\n      titulo: t.titulo.trim(),\n      descripcion: String(t.descripcion || t.titulo)\n        .replace(/\\n/g, ' ').trim(),\n      fecha_limite: fecha,\n      duracion_estimada_min: dur,\n      duracion_mencionada: !!t.duracion_mencionada,\n      prioridad: ['alta', 'media', 'baja'].includes(t.prioridad)\n        ? t.prioridad : 'media',\n      responsable:\n        typeof t.responsable === 'string' && t.responsable.trim()\n          ? t.responsable.trim() : null,\n      datos_faltantes: [...faltan]\n    };\n  });\n\n// Memoria\nconst mem = $getWorkflowStaticData('global');\nmem.chats = mem.chats || {};\n\nconst prev = mem.chats[chatId] || {};\nconst contexto = ctx.contexto || null;\n\nlet accion;\nlet mensaje;\nlet tareas = normalizar(r.tareas);\n\n// Determinar si el mensaje responde a una pregunta pendiente\nconst esRespuestaPendiente =\n  contexto?.fase === 'esperando_info' &&\n  tareas.length > 0;\n\n// Si responde a una pregunta pendiente, Gemini debe devolver\n// las tareas pendientes completadas, no tareas independientes.\nif (esRespuestaPendiente) {\n  // Se conserva la lista devuelta por Gemini.\n  // No se agregan tareas antiguas automáticamente.\n}\n\n// Conversación\nif (r.tipo === 'conversacion' || tareas.length === 0) {\n  accion = 'conversar';\n\n  mensaje = (typeof r.respuesta === 'string' && r.respuesta.trim())\n    ? r.respuesta.trim()\n    : 'No identifiqué ninguna tarea 🤔. Cuéntame qué tienes pendiente y para cuándo, por texto o nota de voz.';\n\n  mem.chats[chatId] = { ...prev };\n\n// Hay datos pendientes\n} else if (tareas.some(t => t.datos_faltantes.length)) {\n  accion = 'preguntar';\n\n  if (typeof r.pregunta === 'string' && r.pregunta.trim()) {\n    mensaje = r.pregunta.trim();\n  } else {\n    const lineas = tareas\n      .filter(t => t.datos_faltantes.length)\n      .map(t =>\n        t.datos_faltantes.includes('fecha_limite')\n          ? `• ¿Para cuándo es «${t.titulo}»?`\n          : `• ¿Me das más detalle de «${t.titulo}»?`\n      );\n\n    mensaje =\n      'Me falta un poco de información para planificar:\\n' +\n      lineas.join('\\n');\n  }\n\n  mem.chats[chatId] = {\n    ...prev,\n    fase: 'esperando_info',\n    tareas,\n    pregunta: mensaje,\n    plan: null,\n    plan_id: null,\n    ts: Date.now()\n  };\n\n// Todas las tareas tienen información suficiente\n} else {\n  accion = 'planificar';\n\n  mensaje = tareas.length === 1\n    ? `🗓️ Entendí 1 tarea: «${tareas[0].titulo}». Estoy armando la planificación con tu agenda de Notion... ⏳`\n    : `🗓️ Entendí ${tareas.length} tareas. Estoy armando la planificación con tu agenda de Notion... ⏳`;\n\n  mem.chats[chatId] = {\n    ...prev,\n    fase: 'planificando',\n    tareas,\n    pregunta: null,\n    ts: Date.now()\n  };\n}\n\n// Actualizar historial\nconst corta = s => String(s).slice(0, 400);\n\nmem.chats[chatId].historial = [\n  ...(prev.historial || []),\n  { rol: 'usuario', texto: corta(ctx.texto) },\n  { rol: 'bot', texto: corta(mensaje) }\n].slice(-10);\n\nreturn [{\n  json: {\n    accion,\n    chat_id: chatId,\n    mensaje,\n    tareas\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7312,
+        3488
+      ],
+      "id": "a0535122-4038-4987-9fd7-c9d408135b5e",
+      "name": "Interpretar respuesta",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "82accd0c-f880-4a60-b64a-279e810c7fba",
+                    "leftValue": "={{ $json.accion }}",
+                    "rightValue": "conversar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "conversar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7179312c-1eed-4cb8-ba96-78a605adbc83",
+                    "leftValue": "={{ $json.accion }}",
+                    "rightValue": "preguntar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "preguntar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "2a0ff86b-c3e4-417e-88bc-147131b1c623",
+                    "leftValue": "={{ $json.accion }}",
+                    "rightValue": "planificar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "planificar"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        7536,
+        3488
+      ],
+      "id": "22ae1bc0-d710-4f8c-bbc7-a88c9ae44826",
+      "name": "Siguiente paso"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.mensaje }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7760,
+        3264
+      ],
+      "id": "8a3b57d9-626b-4c6b-a05e-008c777972af",
+      "name": "Responder chat",
+      "webhookId": "39cff973-4392-4ee2-9d5f-0a6b681219bd",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.mensaje }}\n\n💬 Respóndeme por texto o audio, o usa un botón:",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "📅 Hoy",
+                    "additionalFields": {
+                      "callback_data": "resp:hoy"
+                    }
+                  },
+                  {
+                    "text": "Mañana",
+                    "additionalFields": {
+                      "callback_data": "resp:manana"
+                    }
+                  },
+                  {
+                    "text": "Esta semana",
+                    "additionalFields": {
+                      "callback_data": "resp:semana"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "🤖 Decide tú",
+                    "additionalFields": {
+                      "callback_data": "resp:decide"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7760,
+        3424
+      ],
+      "id": "bd665260-8177-454d-bd60-6c12fb77623c",
+      "name": "Pedir datos faltantes",
+      "webhookId": "34711929-0a28-41e9-9ac1-1c3eb398a2df",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.mensaje }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7760,
+        3584
+      ],
+      "id": "1a2562f2-88c2-4034-994d-9a66bf8f8773",
+      "name": "Avisar planificando",
+      "webhookId": "7bd65fba-e536-4453-9472-2ca2a7f67e3b",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Junta las tareas nuevas con los bloques ya ocupados en Notion\nconst ctx = $('Replanificar').isExecuted\n  ? $('Replanificar').first().json\n  : $('Interpretar respuesta').first().json;\nconst zona = 'America/Guayaquil';\nconst hoy = $now.setZone(zona).toISODate();\nconst bloques = [];\n\nfor (const item of $input.all()) {\n  const d = item.json || {};\n  const estado = String(d.property_estado || '').toLowerCase();\n  if (['completado', 'completada', 'hecho', 'listo'].includes(estado)) continue;\n\n  const fs = d['property_fecha_de_sesión'] ?? d.property_fecha_de_sesion;\n  const inicioStr = (fs && typeof fs === 'object') ? fs.start : fs;\n  const finStr = (fs && typeof fs === 'object') ? fs.end : null;\n  if (!inicioStr) continue;\n\n  const rawDur = Number(d['property_duración'] ?? d.property_duracion ?? 1);\n  const durMin = (rawDur <= 12 ? Math.round(rawDur * 60) : rawDur) || 60;\n\n  let fecha, ini, fin;\n  if (!String(inicioStr).includes('T')) {              // solo fecha, sin hora\n    fecha = String(inicioStr).slice(0, 10);\n    ini = DateTime.fromISO(fecha + 'T09:00', { zone: zona });\n    fin = ini.plus({ minutes: durMin });\n  } else {\n    ini = DateTime.fromISO(String(inicioStr), { setZone: true }).setZone(zona);\n    if (!ini.isValid) continue;\n    fecha = ini.toISODate();\n    fin = finStr ? DateTime.fromISO(String(finStr), { setZone: true }).setZone(zona) : null;\n    if (!fin || !fin.isValid || fin <= ini) fin = ini.plus({ minutes: durMin });\n  }\n  if (fecha < hoy) continue;\n\n  bloques.push({\n    titulo: d.name || 'Sesión',\n    fecha,\n    inicio: ini.toFormat('HH:mm'),\n    fin: fin.toISODate() === fecha ? fin.toFormat('HH:mm') : '23:59'\n  });\n}\n\nreturn [{\n  json: {\n    chat_id: ctx.chat_id,\n    tareas: ctx.tareas.map(({ datos_faltantes, ...t }) => t),\n    bloques_ocupados: bloques,\n    propuesta_anterior: ctx.propuesta_anterior || null\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8192,
+        3584
+      ],
+      "id": "46fe8941-376e-479b-846f-f7f2f69479cf",
+      "name": "Preparar Contexto",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": []
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  contents: [ { parts: [ { text: `Eres un planificador académico experto en Time Blocking. Distribuye CADA una de las tareas en sesiones de trabajo, sin chocar con los bloques ya ocupados en Notion ni entre ellas.\n\nREGLAS\n1. La suma de minutos de las sesiones de una tarea debe ser aproximadamente su duracion_estimada_min.\n2. Usa sesiones de 45 a 90 minutos. Si la tarea dura 90 minutos o menos, usa una sola sesión.\n3. Máximo una sesión de la misma tarea por día; repártelas en días distintos cuando el plazo lo permita, dejando un día de separación si se puede.\n4. Programa entre las 08:00 y las 21:00 (hora America/Guayaquil). Nunca en horas pasadas respecto a la fecha y hora actual.\n5. Deja al menos 15 minutos libres entre cualquier sesión nueva y los bloques ocupados, y entre sesiones de tareas distintas.\n6. Todas las sesiones de una tarea deben ser como máximo en su fecha_limite. Ubica primero las tareas con fecha más cercana y prioridad alta.\n7. Cada sesión debe tener un título propio, breve y específico (sin \"Sesión 1\" ni repetir el título general) y una descripción concreta de lo que se hará. Las sesiones de una tarea deben seguir una secuencia lógica.\n8. En \"indice\" pon la posición de la tarea en la lista recibida, empezando en 0. Incluye todas las tareas.\n9. Fechas en formato YYYY-MM-DD y horas en HH:MM de 24 horas; hora_fin debe ser posterior a hora_inicio.\n\nFECHA ACTUAL: ${$now.setZone('America/Guayaquil').toFormat('yyyy-MM-dd')} (${$now.setZone('America/Guayaquil').setLocale('es').toFormat('cccc')})\nHORA ACTUAL: ${$now.setZone('America/Guayaquil').toFormat('HH:mm')}\n\nTAREAS A PLANIFICAR: ${JSON.stringify($json.tareas)}\n\nBLOQUES OCUPADOS EN NOTION: ${JSON.stringify($json.bloques_ocupados)}${$json.propuesta_anterior ? '\\n\\nPROPUESTA ANTERIOR (el usuario pidió otra opción, usa días u horarios distintos): ' + JSON.stringify($json.propuesta_anterior) : ''}` } ] } ],\n  generationConfig: {\n    responseMimeType: 'application/json',\n    responseSchema: {\n \"type\": \"OBJECT\",\n \"properties\": {\n  \"tareas\": {\n   \"type\": \"ARRAY\",\n   \"items\": {\n    \"type\": \"OBJECT\",\n    \"properties\": {\n     \"indice\": {\n      \"type\": \"INTEGER\"\n     },\n     \"sesiones\": {\n      \"type\": \"ARRAY\",\n      \"items\": {\n       \"type\": \"OBJECT\",\n       \"properties\": {\n        \"titulo\": {\n         \"type\": \"STRING\"\n        },\n        \"descripcion\": {\n         \"type\": \"STRING\"\n        },\n        \"fecha\": {\n         \"type\": \"STRING\"\n        },\n        \"hora_inicio\": {\n         \"type\": \"STRING\"\n        },\n        \"hora_fin\": {\n         \"type\": \"STRING\"\n        }\n       },\n       \"required\": [\n        \"titulo\",\n        \"descripcion\",\n        \"fecha\",\n        \"hora_inicio\",\n        \"hora_fin\"\n       ]\n      }\n     }\n    },\n    \"required\": [\n     \"indice\",\n     \"sesiones\"\n    ]\n   }\n  }\n },\n \"required\": [\n  \"tareas\"\n ]\n}\n  }\n}) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        8416,
+        3584
+      ],
+      "id": "b69a7053-5300-43be-8e8e-22972cbac710",
+      "name": "IA Planificadora",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kpa63PCEIOdhGMSL",
+          "name": "Gemini API"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Revisa la propuesta de la IA, evita choques y arma el mensaje de confirmación\nconst raw = $json.candidates?.[0]?.content?.parts?.[0]?.text;\nif (!raw) throw new Error('La IA Planificadora no devolvió contenido');\nconst r = JSON.parse(raw);\n\nconst ctx = $('Preparar Contexto').first().json;\nconst tareas = ctx.tareas;\nconst chatId = ctx.chat_id;\nconst zona = 'America/Guayaquil';\nconst ahora = $now.setZone(zona);\nconst hoy = ahora.toISODate();\nconst ahoraMin = ahora.hour * 60 + ahora.minute + 15;\nconst INI_DIA = 8 * 60, FIN_DIA = 21 * 60, COLCHON = 15;\n\nconst aMin = s => { const m = /^(\\d{1,2}):(\\d{2})/.exec(s || ''); return m ? (+m[1]) * 60 + (+m[2]) : null; };\nconst aHHMM = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');\nconst sumarDia = f => DateTime.fromISO(f).plus({ days: 1 }).toISODate();\nconst esFecha = s => typeof s === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(s) && DateTime.fromISO(s).isValid;\nconst fmtDia = f => DateTime.fromISO(f).setLocale('es').toFormat('ccc dd/MM');\nconst fmtDur = m => { const h = Math.floor(m / 60), mm = m % 60; return h ? (mm ? `${h} h ${mm} min` : `${h} h`) : `${mm} min`; };\n\nconst agenda = (ctx.bloques_ocupados || [])\n  .map(b => ({ fecha: b.fecha, ini: aMin(b.inicio), fin: aMin(b.fin) }))\n  .filter(b => b.ini !== null && b.fin !== null);\nconst libre = (f, ini, dur) => !agenda.some(b => b.fecha === f && ini < b.fin + COLCHON && ini + dur > b.ini - COLCHON);\n\n// Busca el primer hueco libre desde (fecha, ini) sin pasar la fecha límite\nfunction ubicar(fecha, ini, dur, limite) {\n  let f = fecha, m = ini;\n  for (let k = 0; k < 6000; k++) {\n    if (f > limite) return null;\n    if (m < INI_DIA) m = INI_DIA;\n    if (f === hoy && m < ahoraMin) m = Math.ceil(ahoraMin / 15) * 15;\n    if (m + dur > FIN_DIA) { f = sumarDia(f); m = INI_DIA; continue; }\n    if (libre(f, m, dur)) return { fecha: f, ini: m };\n    m += 15;\n  }\n  return null;\n}\n\nconst propuestas = Array.isArray(r.tareas) ? r.tareas : [];\nconst avisos = [];\n\nconst plan = tareas.map((t, idx) => {\n  const prop = propuestas.find(x => Number(x.indice) === idx) || propuestas[idx] || { sesiones: [] };\n  let ses = Array.isArray(prop.sesiones) ? prop.sesiones : [];\n  if (ses.length === 0) {                              // respaldo: bloques de hasta 90 min\n    let resto = t.duracion_estimada_min;\n    while (resto > 0) {\n      const d = Math.min(90, resto);\n      ses.push({ titulo: t.titulo, descripcion: t.descripcion, fecha: hoy, hora_inicio: '09:00', hora_fin: aHHMM(540 + d) });\n      resto -= d;\n    }\n  }\n\n  const limite = t.fecha_limite;\n  const sesiones = [];\n  let cursor = null;                                   // mantiene el orden lógico de las sesiones\n  for (const s of ses) {\n    const ini = aMin(s.hora_inicio) ?? 540;\n    const fin = aMin(s.hora_fin);\n    let dur = (fin !== null && fin > ini) ? fin - ini : 60;\n    dur = Math.min(Math.max(dur, 15), 240);\n    let fecha = esFecha(s.fecha) ? s.fecha : hoy;\n    if (fecha < hoy) fecha = hoy;\n    if (fecha > limite) fecha = limite;\n    let iniPref = ini;\n    if (cursor && fecha <= cursor.fecha) { fecha = cursor.fecha; iniPref = Math.max(ini, cursor.fin + COLCHON); }\n\n    let slot = ubicar(fecha, iniPref, dur, limite) || ubicar(hoy, INI_DIA, dur, limite);\n    if (!slot) {\n      slot = { fecha, ini: Math.min(Math.max(ini, INI_DIA), FIN_DIA - dur) };\n      avisos.push(`«${t.titulo}»: no encontré un espacio libre antes de la fecha límite, revisa la sesión del ${fmtDia(slot.fecha)}.`);\n    }\n    agenda.push({ fecha: slot.fecha, ini: slot.ini, fin: slot.ini + dur });\n    cursor = { fecha: slot.fecha, fin: slot.ini + dur };\n\n    sesiones.push({\n      nombre_sesion: String(s.titulo || t.titulo).trim(),\n      descripcion: String(s.descripcion || '').replace(/\\n/g, ' ').trim(),\n      fecha: slot.fecha,\n      hora_inicio: aHHMM(slot.ini),\n      hora_fin: aHHMM(slot.ini + dur),\n      fecha_sesion_inicio: `${slot.fecha}T${aHHMM(slot.ini)}:00-05:00`,\n      fecha_sesion_fin: `${slot.fecha}T${aHHMM(slot.ini + dur)}:00-05:00`,\n      duracion_min: dur,\n      duracion_horas: Math.round((dur / 60) * 100) / 100\n    });\n  }\n  const total = sesiones.reduce((acc, s) => acc + s.duracion_min, 0);\n  const n = sesiones.length;\n\n  return {\n    titulo: t.titulo,\n    descripcion: `${t.descripcion.replace(/\\.+$/, '')} (${n} ${n === 1 ? 'sesión' : 'sesiones'} de trabajo).`,\n    prioridad: t.prioridad,\n    estado: 'pendiente',\n    responsable: t.responsable,\n    fecha_limite: limite,\n    duracion_estimada: total,\n    duracion_mencionada: t.duracion_mencionada,\n    fecha_inicio: sesiones[0].fecha,\n    fecha_planificada_inicio: sesiones[0].fecha_sesion_inicio,\n    fecha_planificada_fin: sesiones[n - 1].fecha_sesion_fin,\n    sesiones\n  };\n});\n\n// Mensaje para revisar antes de guardar\nconst cierre = '\\n¿Guardo esta planificación en Notion?';\nlet texto = `📋 Planificación propuesta (${plan.length} ${plan.length === 1 ? 'tarea' : 'tareas'})\\n`;\nplan.forEach((p, i) => {\n  texto += `\\n📌 ${i + 1}. ${p.titulo}\\n`\n    + `📅 Entrega: ${fmtDia(p.fecha_limite)} · ⚡ ${p.prioridad}\\n`\n    + `⏱️ ${fmtDur(p.duracion_estimada)}${p.duracion_mencionada ? '' : ' (estimado)'}\\n`\n    + (p.responsable ? `👤 ${p.responsable}\\n` : '')\n    + '🗓️ Sesiones:\\n'\n    + p.sesiones.map(s => `  • ${fmtDia(s.fecha)}, ${s.hora_inicio}–${s.hora_fin} — ${s.nombre_sesion}`).join('\\n') + '\\n';\n});\nif (avisos.length) texto += '\\n⚠️ ' + avisos.join('\\n⚠️ ') + '\\n';\ntexto += cierre;\nif (texto.length > 4000) texto = texto.slice(0, 3900) + '\\n…\\n' + cierre;\n\n// Se guarda en memoria hasta que el usuario apruebe\nconst planId = Math.random().toString(36).slice(2, 10);\nconst mem = $getWorkflowStaticData('global');\nmem.chats = mem.chats || {};\nconst prev = mem.chats[chatId] || {};\nmem.chats[chatId] = { ...prev, fase: 'esperando_confirmacion', tareas, plan, plan_id: planId, pregunta: null, ts: Date.now() };\n\nreturn [{ json: { chat_id: chatId, plan_id: planId, texto } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8640,
+        3584
+      ],
+      "id": "6e023576-3ae1-4b42-9471-e6cd5fed20a4",
+      "name": "Validar Planificación",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.texto }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "✅ Guardar",
+                    "additionalFields": {
+                      "callback_data": "={{ 'guardar:' + $json.plan_id }}"
+                    }
+                  },
+                  {
+                    "text": "✏️ Editar",
+                    "additionalFields": {
+                      "callback_data": "={{ 'editar:' + $json.plan_id }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "🔄 Otra propuesta",
+                    "additionalFields": {
+                      "callback_data": "={{ 'otra:' + $json.plan_id }}"
+                    }
+                  },
+                  {
+                    "text": "❌ Cancelar",
+                    "additionalFields": {
+                      "callback_data": "={{ 'cancelar:' + $json.plan_id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        8864,
+        3584
+      ],
+      "id": "3a8f0dae-893d-4253-bf26-5c093210e32b",
+      "name": "Pedir confirmación",
+      "webhookId": "9122ba4f-d86b-4898-9b88-c1b2ea7fd55f",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').first().json.message?.chat?.id ?? $('Telegram Trigger').first().json.callback_query?.message?.chat?.id }}",
+        "text": "⚠️ Algo falló mientras procesaba tu solicitud. Intenta de nuevo en un momento.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7984,
+        3104
+      ],
+      "id": "022ca6a0-1c04-4b26-a33e-355f72b7c723",
+      "name": "Avisar error",
+      "webhookId": "b35f7986-674a-4532-ba92-902b661815b4",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f72197dc-e603-4962-bf23-b265db309373",
+                    "leftValue": "={{ $('Telegram Trigger').first().json.callback_query.data }}",
+                    "rightValue": "guardar:",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "guardar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1ac81bda-154a-4f18-b7d3-95911d605ddd",
+                    "leftValue": "={{ $('Telegram Trigger').first().json.callback_query.data }}",
+                    "rightValue": "editar:",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "editar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f2e6eefe-0e1c-4482-ba81-56ee3a349975",
+                    "leftValue": "={{ $('Telegram Trigger').first().json.callback_query.data }}",
+                    "rightValue": "cancelar:",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "cancelar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "578f94f0-304c-4d13-962c-6dfe91200e41",
+                    "leftValue": "={{ $('Telegram Trigger').first().json.callback_query.data }}",
+                    "rightValue": "otra:",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "otra"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6987ddd7-5c8b-4b9c-b538-ba19f7996edb",
+                    "leftValue": "={{ $('Telegram Trigger').first().json.callback_query.data }}",
+                    "rightValue": "resp:",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "respuesta"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a5ceab25-cd72-4352-a80b-c4e50e117c4a",
+                    "leftValue": "={{ $('Telegram Trigger').first().json.callback_query.data }}",
+                    "rightValue": "campo:",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "campo"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        6432,
+        4128
+      ],
+      "id": "ce11caae-9333-4e1a-9214-49d96330c102",
+      "name": "Acción del botón"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cb = $('Telegram Trigger').first().json.callback_query;\nconst chatId = String(cb.message.chat.id);\nconst planId = String(cb.data || '').split(':')[1];\nconst mem = $getWorkflowStaticData('global');\nmem.chats = mem.chats || {};\nconst st = mem.chats[chatId] || {};\nconst vigente = st.plan_id === planId && Array.isArray(st.plan) && st.plan.length > 0;\nconst NO_VIGENTE = '⚠️ Esta propuesta ya no está vigente. Envíame la tarea de nuevo para generar otra.';\n\nif (!vigente) return [{ json: { vigente: false, texto: NO_VIGENTE } }];\nmem.chats[chatId] = { ...st, fase: 'planificando', ts: Date.now() };\nconst propuesta_anterior = st.plan.map(p => ({\n  titulo: p.titulo,\n  sesiones: p.sesiones.map(x => `${x.fecha} ${x.hora_inicio}-${x.hora_fin}`)\n}));\nreturn [{ json: { vigente: true, accion: 'planificar', chat_id: chatId, tareas: st.tareas, propuesta_anterior } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6656,
+        4528
+      ],
+      "id": "6b742581-ef79-4cf7-b7ee-6c0205300a2a",
+      "name": "Replanificar",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "697b22bb-a9fc-47a7-baa1-3eef328541da",
+              "leftValue": "={{ $json.vigente }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6880,
+        4528
+      ],
+      "id": "3b785a71-968c-4a1a-8d1d-94b54d5784fc",
+      "name": "¿Sigue vigente?"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Telegram Trigger').first().json.callback_query.message.chat.id }}",
+        "messageId": "={{ $('Telegram Trigger').first().json.callback_query.message.message_id }}",
+        "text": "🔄 Buscando otra distribución de horarios... ⏳",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7104,
+        4528
+      ],
+      "id": "b375c0d3-c301-4313-9ab6-546c19d41e5b",
+      "name": "Avisar otra propuesta",
+      "webhookId": "755ee3d9-4525-4cbf-ae88-122cab8b6465",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Telegram Trigger').first().json.callback_query.message.chat.id }}",
+        "messageId": "={{ $('Telegram Trigger').first().json.callback_query.message.message_id }}",
+        "text": "={{ $('Telegram Trigger').first().json.callback_query.message.text }}\n\n✔️ Listo, procesando tu respuesta... ⏳",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6656,
+        4672
+      ],
+      "id": "3abba110-ac45-4125-bd37-ce28bf5ce47a",
+      "name": "Marcar respuesta",
+      "webhookId": "3349ad0f-0169-404b-86b7-09cb13951a4e",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const campo = String($('Telegram Trigger').first().json.callback_query.data || '').split(':')[1];\nconst TEXTOS = {\n  fecha: '📅 ¿Qué fecha cambio? Escríbeme o mándame un audio, por ejemplo: «el informe es para el jueves».',\n  duracion: '⏱️ ¿Cuánto tiempo toma? Por ejemplo: «el examen me toma 6 horas».',\n  prioridad: '⚡ ¿Qué prioridad le pongo? Por ejemplo: «el informe es prioridad alta».',\n  agregar: '➕ Cuéntame la nueva tarea y para cuándo es.',\n  quitar: '➖ ¿Cuál tarea quito? Por ejemplo: «quita la segunda».'\n};\nreturn [{ json: { texto: TEXTOS[campo] || '✏️ Dime qué quieres cambiar.' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6656,
+        4816
+      ],
+      "id": "21326b59-7f25-4b52-a284-8e6256bb7e28",
+      "name": "Indicación de edición",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Telegram Trigger').first().json.callback_query.message.chat.id }}",
+        "messageId": "={{ $('Telegram Trigger').first().json.callback_query.message.message_id }}",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6880,
+        4816
+      ],
+      "id": "8a9b7d10-2627-46e4-8b6a-c9ab599db541",
+      "name": "Mostrar indicación",
+      "webhookId": "75ef381b-1c9c-485d-9d65-bb839f65041c",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0b7feb61-4ccc-4ea8-960a-73a6cf231c1c",
+              "leftValue": "={{ $json.vigente }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6880,
+        4256
+      ],
+      "id": "f098139b-f760-4482-889c-e81580cc3621",
+      "name": "¿Edición vigente?"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.texto }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "📅 Fechas",
+                    "additionalFields": {
+                      "callback_data": "campo:fecha"
+                    }
+                  },
+                  {
+                    "text": "⏱️ Duración",
+                    "additionalFields": {
+                      "callback_data": "campo:duracion"
+                    }
+                  },
+                  {
+                    "text": "⚡ Prioridad",
+                    "additionalFields": {
+                      "callback_data": "campo:prioridad"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "➕ Agregar tarea",
+                    "additionalFields": {
+                      "callback_data": "campo:agregar"
+                    }
+                  },
+                  {
+                    "text": "➖ Quitar tarea",
+                    "additionalFields": {
+                      "callback_data": "campo:quitar"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7104,
+        4208
+      ],
+      "id": "a04dd3eb-fd67-43db-a60f-8ed8db23911e",
+      "name": "Menú de edición",
+      "webhookId": "c92ad4ce-910c-4549-974d-9e74fc9adc5e",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Telegram Trigger').first().json.callback_query.message.chat.id }}",
+        "messageId": "={{ $('Telegram Trigger').first().json.callback_query.message.message_id }}",
+        "text": "⏳ Guardando la planificación en Notion...",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6656,
+        3968
+      ],
+      "id": "f6247622-fb5e-4a26-99ac-ce4e74f436e6",
+      "name": "Avisar guardando",
+      "webhookId": "edb30ffa-6310-4d0d-b949-05c8f5d355cb",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cb = $('Telegram Trigger').first().json.callback_query;\nconst chatId = String(cb.message.chat.id);\nconst planId = String(cb.data || '').split(':')[1];\nconst mem = $getWorkflowStaticData('global');\nmem.chats = mem.chats || {};\nconst st = mem.chats[chatId] || {};\nconst vigente = st.plan_id === planId && Array.isArray(st.plan) && st.plan.length > 0;\nconst NO_VIGENTE = '⚠️ Esta propuesta ya no está vigente. Envíame la tarea de nuevo para generar otra.';\n\nif (!vigente) return [{ json: { vigente: false, texto: NO_VIGENTE } }];\nmem.chats[chatId] = { historial: st.historial || [] };   // se limpia para no guardar dos veces\nreturn st.plan.map(p => ({ json: { vigente: true, ...p } }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6880,
+        3968
+      ],
+      "id": "8e40cb01-c7d2-4e89-95c9-c4159fcf47de",
+      "name": "Cargar plan",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "04691591-284a-4f7b-a397-9979897f7c87",
+              "leftValue": "={{ $json.vigente }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        7104,
+        3968
+      ],
+      "id": "141f9fb3-4dfd-4c12-972e-265a6786dd64",
+      "name": "¿Plan vigente?"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Telegram Trigger').first().json.callback_query.message.chat.id }}",
+        "messageId": "={{ $('Telegram Trigger').first().json.callback_query.message.message_id }}",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7312,
+        4112
+      ],
+      "id": "4a99296e-c683-469d-ac06-d78ad8ee280f",
+      "name": "Plan no vigente",
+      "webhookId": "9d9897fd-c322-4e95-a223-b0bf23b80897",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Relaciona cada sesión con la página de tarea que se acaba de crear\nconst plan = $('Cargar plan').all();\nreturn $input.all().flatMap((item, i) =>\n  (plan[i]?.json.sesiones || []).map(s => ({ json: { ...s, tarea_principal_id: item.json.id } }))\n);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7536,
+        3936
+      ],
+      "id": "b8ac759e-fc94-418a-8959-25fdd037bfa1",
+      "name": "Separar Sesiones",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const plan = $('Cargar plan').all().map(i => i.json);\nconst paginas = $('Create a database page').all().map(i => i.json);\nconst nSes = $('Guardar Sesiones').all().length;\nconst fmtDia = f => DateTime.fromISO(f).setLocale('es').toFormat('ccc dd/MM');\n\nlet texto = `✅ Guardé ${plan.length} ${plan.length === 1 ? 'tarea' : 'tareas'} y ${nSes} ${nSes === 1 ? 'sesión' : 'sesiones'} en Notion\\n`;\nplan.forEach((p, i) => {\n  const n = p.sesiones.length;\n  texto += `\\n📌 ${p.titulo}\\n📅 Entrega: ${fmtDia(p.fecha_limite)} · ⚡ ${p.prioridad} · 🗓️ ${n} ${n === 1 ? 'sesión' : 'sesiones'}`\n    + (paginas[i]?.url ? `\\n🔗 ${paginas[i].url}` : '') + '\\n';\n});\nreturn [{ json: { texto } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7984,
+        3936
+      ],
+      "id": "1e4cbed7-5b27-4e2a-a095-c4a16e714e9e",
+      "name": "Resumen guardado",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Telegram Trigger').first().json.callback_query.message.chat.id }}",
+        "messageId": "={{ $('Telegram Trigger').first().json.callback_query.message.message_id }}",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        8192,
+        3936
+      ],
+      "id": "b16e2e0c-9158-4bdc-9e31-ab6c951e6976",
+      "name": "Confirmar guardado",
+      "webhookId": "7d68abdc-e072-465f-8609-d5e89523136f",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cb = $('Telegram Trigger').first().json.callback_query;\nconst chatId = String(cb.message.chat.id);\nconst planId = String(cb.data || '').split(':')[1];\nconst mem = $getWorkflowStaticData('global');\nmem.chats = mem.chats || {};\nconst st = mem.chats[chatId] || {};\nconst vigente = st.plan_id === planId && Array.isArray(st.plan) && st.plan.length > 0;\nconst NO_VIGENTE = '⚠️ Esta propuesta ya no está vigente. Envíame la tarea de nuevo para generar otra.';\n\nif (!vigente) return [{ json: { vigente: false, texto: NO_VIGENTE } }];\nmem.chats[chatId] = { ...st, fase: 'editando', ts: Date.now() };\nreturn [{ json: { vigente: true, chat_id: chatId, texto: '✏️ ¿Qué quieres cambiar? Elige una opción o escríbemelo directamente (texto o audio).' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6656,
+        4256
+      ],
+      "id": "5b3a2a39-ef74-400c-9465-7471845bb756",
+      "name": "Preparar edición",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cb = $('Telegram Trigger').first().json.callback_query;\nconst chatId = String(cb.message.chat.id);\nconst planId = String(cb.data || '').split(':')[1];\nconst mem = $getWorkflowStaticData('global');\nmem.chats = mem.chats || {};\nconst st = mem.chats[chatId] || {};\nconst vigente = st.plan_id === planId && Array.isArray(st.plan) && st.plan.length > 0;\nconst NO_VIGENTE = '⚠️ Esta propuesta ya no está vigente. Envíame la tarea de nuevo para generar otra.';\n\nif (!vigente) return [{ json: { texto: NO_VIGENTE } }];\nmem.chats[chatId] = { historial: st.historial || [] };\nreturn [{ json: { texto: '❌ Planificación cancelada, no se guardó nada.' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6656,
+        4384
+      ],
+      "id": "d5f83f1b-343e-476f-a91f-34fdd0039e74",
+      "name": "Cancelar plan",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Telegram Trigger').first().json.callback_query.message.chat.id }}",
+        "messageId": "={{ $('Telegram Trigger').first().json.callback_query.message.message_id }}",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6880,
+        4384
+      ],
+      "id": "aa1df4be-c93d-4a35-ab36-787315435c4c",
+      "name": "Marcar cancelada",
+      "webhookId": "68272be4-5876-4632-8a8f-262335a799de",
+      "credentials": {
+        "telegramApi": {
+          "id": "iqXMtPYpjfXLrxpf",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "pinData": {
+    "Telegram Trigger": [
+      {
+        "json": {
+          "update_id": 209801736,
+          "callback_query": {
+            "id": "4274252769397193448",
+            "from": {
+              "id": 7437627967,
+              "is_bot": false,
+              "first_name": "Ariana",
+              "last_name": "Sarmiento",
+              "language_code": "es"
+            },
+            "message": {
+              "message_id": 219,
+              "from": {
+                "id": 9194709359,
+                "is_bot": true,
+                "first_name": "ciapproyecto",
+                "username": "ciapproyectobot"
+              },
+              "chat": {
+                "id": 7437627967,
+                "first_name": "Ariana",
+                "last_name": "Sarmiento",
+                "type": "private"
+              },
+              "date": 1796838581,
+              "text": "📋 Planificación propuesta (1 tarea)\n\n📌 1. Ensayo sobre el libro Estrella Distante\n📅 Entrega: vie 11/12 · ⚡ alta\n⏱️ 2 h (estimado)\n🗓️ Sesiones:\n  • jue 10/12, 10:00–11:00 — Lectura y bosquejo inicial\n  • vie 11/12, 10:00–11:00 — Redaccion de cuerpo y conclusion\n\n¿Guardo esta planificación en Notion?",
+              "reply_markup": {
+                "inline_keyboard": [
+                  [
+                    {
+                      "text": "✅ Guardar",
+                      "callback_data": "guardar:xeayykvw"
+                    },
+                    {
+                      "text": "✏️ Editar",
+                      "callback_data": "editar:xeayykvw"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "🔄 Otra propuesta",
+                      "callback_data": "otra:xeayykvw"
+                    },
+                    {
+                      "text": "❌ Cancelar",
+                      "callback_data": "cancelar:xeayykvw"
+                    }
+                  ]
+                ]
+              }
+            },
+            "chat_instance": "-3348380574883743027",
+            "data": "guardar:xeayykvw"
+          }
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Tipo de mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tipo de mensaje": {
+      "main": [
+        [
+          {
+            "node": "Avisar procesando",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Comando",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder botón",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Formato no soportado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar procesando": {
+      "main": [
+        [
+          {
+            "node": "Descargar audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar audio": {
+      "main": [
+        [
+          {
+            "node": "Transcribir (Whisper)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribir (Whisper)": {
+      "main": [
+        [
+          {
+            "node": "Cargar contexto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comando": {
+      "main": [
+        [
+          {
+            "node": "Bienvenida",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cancelar por comando",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consultar mi agenda",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Escribiendo...",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar mi agenda": {
+      "main": [
+        [
+          {
+            "node": "Formatear agenda",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatear agenda": {
+      "main": [
+        [
+          {
+            "node": "Enviar agenda",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cancelar por comando": {
+      "main": [
+        [
+          {
+            "node": "Avisar cancelado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escribiendo...": {
+      "main": [
+        [
+          {
+            "node": "Cargar contexto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cargar contexto": {
+      "main": [
+        [
+          {
+            "node": "IA Extractora",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA Extractora": {
+      "main": [
+        [
+          {
+            "node": "Interpretar respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpretar respuesta": {
+      "main": [
+        [
+          {
+            "node": "Siguiente paso",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Siguiente paso": {
+      "main": [
+        [
+          {
+            "node": "Responder chat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pedir datos faltantes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar planificando",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar planificando": {
+      "main": [
+        [
+          {
+            "node": "Consultar Agenda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar Agenda": {
+      "main": [
+        [
+          {
+            "node": "Preparar Contexto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Contexto": {
+      "main": [
+        [
+          {
+            "node": "IA Planificadora",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA Planificadora": {
+      "main": [
+        [
+          {
+            "node": "Validar Planificación",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar Planificación": {
+      "main": [
+        [
+          {
+            "node": "Pedir confirmación",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder botón": {
+      "main": [
+        [
+          {
+            "node": "Acción del botón",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acción del botón": {
+      "main": [
+        [
+          {
+            "node": "Avisar guardando",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar edición",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cancelar plan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replanificar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marcar respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Indicación de edición",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replanificar": {
+      "main": [
+        [
+          {
+            "node": "¿Sigue vigente?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Sigue vigente?": {
+      "main": [
+        [
+          {
+            "node": "Avisar otra propuesta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Plan no vigente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar otra propuesta": {
+      "main": [
+        [
+          {
+            "node": "Consultar Agenda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar respuesta": {
+      "main": [
+        [
+          {
+            "node": "Cargar contexto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Indicación de edición": {
+      "main": [
+        [
+          {
+            "node": "Mostrar indicación",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Edición vigente?": {
+      "main": [
+        [
+          {
+            "node": "Menú de edición",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Plan no vigente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar guardando": {
+      "main": [
+        [
+          {
+            "node": "Cargar plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cargar plan": {
+      "main": [
+        [
+          {
+            "node": "¿Plan vigente?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Plan vigente?": {
+      "main": [
+        [
+          {
+            "node": "Create a database page",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Plan no vigente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a database page": {
+      "main": [
+        [
+          {
+            "node": "Separar Sesiones",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separar Sesiones": {
+      "main": [
+        [
+          {
+            "node": "Guardar Sesiones",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar Sesiones": {
+      "main": [
+        [
+          {
+            "node": "Resumen guardado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resumen guardado": {
+      "main": [
+        [
+          {
+            "node": "Confirmar guardado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar edición": {
+      "main": [
+        [
+          {
+            "node": "¿Edición vigente?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cancelar plan": {
+      "main": [
+        [
+          {
+            "node": "Marcar cancelada",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ecb54fc4-1ef1-4be3-8d22-20f99d8ecc27",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "adb820d129c964f07a05f245aea1213ea8a6515cd8f600a39c52d6103214c97b"
+  },
+  "nodeGroups": [],
+  "id": "WH3pmKFE4kV1kICX",
+  "tags": []
+}
