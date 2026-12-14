@@ -1,173 +1,124 @@
 
-# 🎙️ Voice-to-Notion Task Copilot
+# Voice-to-Notion Task Copilot
 
-**Bot de Telegram para la gestión inteligente de tareas y planificación automática de sesiones de trabajo.**
+Bot de Telegram que recibe tareas por nota de voz o texto, las divide en sesiones de trabajo según la agenda del usuario y, después de que el usuario las aprueba, las guarda en Notion. Está construido en n8n.
 
-Proyecto del **Grupo 8 – CIAP**.
+Proyecto del Grupo 8, CIAP.
 
-## 👥 Integrantes
+**Integrantes:** 
 
 - Ariana Sarmiento
-- Nahim Diaz
-- Valeria Quimi
+- Nahim Díaz
+- Valeria Quimí
 
-## 🎥 Video demostrativo
+  
+**Video demo:** [enlace o ruta al video]
 
-[Ver video demo](ENLACE_O_RUTA_AL_VIDEO)
+## Qué hace
 
----
+- El usuario envía una o varias tareas por texto o nota de voz.
+- Whisper transcribe el audio.
+- Gemini extrae de cada tarea el título, la fecha límite, la duración estimada y la prioridad. Si falta la fecha, el bot la pregunta.
+- El bot consulta las sesiones que ya existen en Notion y Gemini propone sesiones de trabajo en los horarios libres.
+- Un nodo en JavaScript revisa la propuesta: corrige choques de horario, horas pasadas y sesiones después de la fecha límite.
+- El usuario revisa la propuesta con botones: Guardar, Editar, Otra propuesta o Cancelar.
+- Al presionar Guardar, se crea la tarea en la base Tareas y sus sesiones en Sesiones de Trabajo.
 
-## 📌 Descripción del proyecto
+## Comandos del bot
 
-Voice-to-Notion Task Copilot es un bot de Telegram desarrollado con **n8n** que permite registrar tareas mediante mensajes de texto o notas de voz, organizarlas automáticamente en sesiones de trabajo según la agenda disponible del usuario y almacenarlas en Notion después de recibir su aprobación.
-
-El sistema utiliza inteligencia artificial para interpretar las tareas, estimar su duración, identificar prioridades y proponer horarios de trabajo sin conflictos con las actividades existentes.
-
-## ⚙️ ¿Qué hace?
-
-1. El usuario envía una o varias tareas mediante texto o una nota de voz.
-2. **Whisper** transcribe automáticamente los mensajes de audio.
-3. **Google Gemini** analiza cada tarea y extrae:
-   - Título.
-   - Fecha límite.
-   - Duración estimada.
-   - Prioridad.
-4. Si falta la fecha límite, el bot solicita al usuario que la indique.
-5. El bot consulta las sesiones de trabajo existentes en Notion.
-6. Gemini analiza la disponibilidad y propone sesiones de trabajo en los horarios libres.
-7. Un nodo de JavaScript valida la planificación y corrige posibles inconvenientes:
-   - Choques entre horarios.
-   - Sesiones programadas en horas pasadas.
-   - Sesiones posteriores a la fecha límite.
-8. El usuario revisa la propuesta y puede elegir entre cuatro opciones:
-   - **Guardar:** confirma y almacena la planificación en Notion.
-   - **Editar:** permite modificar la propuesta.
-   - **Otra propuesta:** solicita una nueva distribución de horarios.
-   - **Cancelar:** descarta la planificación.
-9. Al confirmar, se crea la tarea en la base de datos **Tareas** y sus respectivas sesiones en **Sesiones de Trabajo**.
-
-## 🤖 Comandos del bot
-
-| Comando | Función |
+| Comando | Qué hace |
 |---|---|
-| `/start` o `/ayuda` | Muestra la bienvenida y el menú principal. |
-| `/agenda` | Lista las sesiones de trabajo de los próximos 7 días. |
-| `/cancelar` | Descarta la planificación que se estaba realizando. |
+| `/start` o `/ayuda` | Muestra la bienvenida y el menú |
+| `/agenda` | Lista las sesiones de los próximos 7 días |
+| `/cancelar` | Descarta lo que se estaba planificando |
 
-## 🛠️ Tecnologías utilizadas
+## Tecnologías
 
 | Herramienta | Uso |
 |---|---|
-| Telegram Bot API | Interfaz de comunicación con el usuario. |
-| n8n | Orquestación y automatización del flujo de trabajo. |
-| Whisper | Transcripción de notas de voz mediante un servidor propio. |
-| Google Gemini (`gemini-3.5-flash-lite`) | Extracción de información de tareas y planificación inteligente en formato JSON. |
-| Notion API | Almacenamiento y gestión de tareas y sesiones de trabajo. |
-| JavaScript | Validación y corrección de los horarios propuestos. |
-| Railway | Despliegue de la instancia de n8n. |
+| Telegram Bot API | Interfaz con el usuario |
+| n8n | Orquestación del flujo |
+| Whisper | Transcripción de audio (servidor propio) |
+| Google Gemini (gemini-3.5-flash-lite) | Extracción de tareas y planificación, con respuesta en JSON |
+| Notion API | Bases de datos Tareas y Sesiones de Trabajo |
 
-## 📁 Estructura del repositorio
+## Estructura del repositorio
 
 ```text
 .
 ├── README.md
 ├── workflows/
-│   └── GRUPO_8_-_proyecto_ciap.json
-│       # Workflow de n8n listo para importar
+│   └── GRUPO_8_-_proyecto_ciap.json   Workflow de n8n listo para importar
 ├── docs/
-│   └── presentacion.pdf
-│       # Diapositivas de la sustentación
+│   └── presentacion.pdf               Diapositivas de la sustentación
 └── demo/
-    └── demo.mp4
-        # Video demostrativo del proyecto
+    └── demo.mp4                       Video demo
 ```
 
-> Nota: Ajustar los nombres y las rutas si los archivos del repositorio tienen una estructura diferente.
+[Ajustar si los archivos tienen otros nombres o carpetas.]
 
----
+## Requisitos
 
-# 🚀 Instalación y configuración
-
-## 📋 Requisitos previos
-
-Para ejecutar el proyecto necesitas:
-
-- Una instancia de **n8n desplegada en Railway**.
-- Un bot de Telegram creado mediante [@BotFather](https://t.me/BotFather).
-- Un espacio de trabajo de Notion con permisos para crear integraciones.
-- Una API Key de Google Gemini, obtenida desde [Google AI Studio](https://aistudio.google.com/).
-- Un servidor propio de Whisper en funcionamiento.
+- Una instancia de n8n en Railway. Telegram solo envía mensajes a webhooks con HTTPS, y Railway ya lo da.
+- Un bot de Telegram creado con @BotFather.
+- Un espacio de trabajo de Notion donde puedas crear integraciones.
+- Una API key de Google Gemini, desde Google AI Studio.
+- El servidor de Whisper en funcionamiento (ver más abajo).
 
 ## 1. Configurar Notion
 
 ### Crear las bases de datos
 
-Es necesario crear dos bases de datos en Notion. Los nombres de las propiedades deben coincidir exactamente con los indicados a continuación, respetando mayúsculas, espacios y tildes.
+Crea dos bases de datos con estas propiedades. Los nombres deben ser exactos, con tildes y mayúsculas, porque el workflow los usa así.
 
-### Base de datos: Tareas
+### Tareas
 
-| Propiedad | Tipo | Configuración |
+| Propiedad | Tipo | Valores |
 |---|---|---|
-| Name | Título | — |
+| Name | Título | |
 | Prioridad | Select | alta, media, baja |
-| Estado | Status | Debe existir la opción `pendiente`. |
-| Descripcion | Texto | — |
-| Fecha limite | Fecha | — |
-| Duración estimada (minutos) | Número | — |
-| Fecha de inicio | Fecha | — |
-| Fecha planificada | Fecha | Activar fecha de fin. |
+| Estado | Status | Debe existir la opción pendiente |
+| Descripcion | Texto | |
+| Fecha limite | Fecha | |
+| Duración estimada (minutos) | Número | |
+| Fecha de inicio | Fecha | |
+| Fecha planificada | Fecha | Con fecha de fin |
 
-### Base de datos: Sesiones de Trabajo
+### Sesiones de Trabajo
 
-| Propiedad | Tipo | Configuración |
+| Propiedad | Tipo | Valores |
 |---|---|---|
-| Name | Título | — |
-| Fecha de sesión | Fecha | Activar fecha de fin y hora. |
-| Duración (minutos) | Número | — |
-| Estado | Status | Debe existir la opción `Sin empezar`. |
-| Tarea principal | Relación | Relación con la base de datos Tareas, en ambas direcciones. |
+| Name | Título | |
+| Fecha de sesión | Fecha | Con fecha de fin y hora |
+| Duración (minutos) | Número | |
+| Estado | Status | Debe existir la opción Sin empezar |
+| Tarea principal | Relación | Con la base Tareas, en ambas direcciones |
 
-**Recomendación:** Crear una vista de tipo Calendario en la base de datos Sesiones de Trabajo utilizando la propiedad `Fecha de sesión`.
+**Recomendado:** agrega una vista de Calendario en Sesiones de Trabajo usando la propiedad Fecha de sesión.
 
-### Crear la integración y asignar permisos
+### Crear la integración y dar permisos
 
-1. Ingresa a [Notion Integrations](https://www.notion.so/profile/integrations).
-2. Crea una nueva integración interna.
-3. En la sección de capacidades, activa:
-   - Leer contenido.
-   - Actualizar contenido.
-   - Insertar contenido.
-4. Copia el **Internal Integration Secret**.
-5. Abre la base de datos Tareas en Notion.
-6. Selecciona `...` → `Conexiones` → `Agregar conexiones`.
-7. Selecciona la integración que acabas de crear.
-8. Repite el procedimiento para la base de datos Sesiones de Trabajo.
+1. Entra a notion.so/profile/integrations y crea una integración interna.
+2. En Capacidades, activa Leer contenido, Actualizar contenido e Insertar contenido.
+3. Copia el Internal Integration Secret. Lo vas a usar en n8n.
+4. Abre la base Tareas, ve al menú ... > Conexiones > Agregar conexiones y elige tu integración.
+5. Repite el paso 4 en la base Sesiones de Trabajo.
 
-> **Importante:** Ambas bases de datos deben estar conectadas a la integración. De lo contrario, n8n no podrá consultarlas ni guardar información en ellas.
+Si una base no está conectada a la integración, n8n no la va a encontrar y los nodos de Notion van a fallar.
 
 ## 2. Crear el bot de Telegram
 
-1. Abre Telegram y busca [@BotFather](https://t.me/BotFather).
-2. Envía el comando `/newbot`.
-3. Escribe el nombre que tendrá tu bot.
-4. Elige un nombre de usuario que termine en `bot`.
-5. Copia el token proporcionado por BotFather.
+1. En Telegram, abre @BotFather y envía `/newbot`.
+2. Elige un nombre y un usuario que termine en bot.
+3. Copia el token que te devuelve.
 
-Este token se utilizará para configurar la credencial de Telegram en n8n.
+## 3. Servidor de Whisper
 
-## 3. Configurar el servidor de Whisper
+El nodo Transcribir (Whisper) envía el audio a un servidor propio. El servidor debe cumplir esto:
 
-El nodo **Transcribir (Whisper)** envía los archivos de audio a un servidor propio encargado de realizar la transcripción.
-
-El servidor debe cumplir los siguientes requisitos:
-
-- Recibir solicitudes mediante el método `POST`.
-- Tener disponible el endpoint `/transcribe`.
-- Recibir el archivo de audio mediante `multipart/form-data`, utilizando el campo `file`.
+- Recibir un POST en `/transcribe` con el archivo en el campo `file` (multipart/form-data).
 - Validar la cabecera `x-api-key`.
-- Devolver una respuesta JSON que contenga la transcripción en el campo `transcription`.
-
-Ejemplo de respuesta:
+- Responder un JSON con el texto en el campo `transcription`, por ejemplo:
 
 ```json
 {
@@ -175,117 +126,55 @@ Ejemplo de respuesta:
 }
 ```
 
-**Código del servidor Whisper:** [Agregar enlace al repositorio o carpeta del servidor].
+**Código del servidor:** [carpeta o repositorio del servidor Whisper]
 
 ## 4. Importar el workflow en n8n
 
-1. Ingresa a tu instancia de n8n.
-2. Crea un workflow vacío.
-3. Selecciona la opción **Import from File**.
-4. Importa el archivo:
+En n8n, crea un workflow vacío y usa Import from File con `workflows/GRUPO_8_-_proyecto_ciap.json`.
 
-```text
-workflows/GRUPO_8_-_proyecto_ciap.json
-```
+Crea estas credenciales en n8n y selecciónalas en los nodos que las usan:
 
-### Configurar las credenciales
-
-Crea las siguientes credenciales en n8n y asígnalas a los nodos correspondientes:
-
-| Credencial | Tipo | Configuración |
+| Credencial en n8n | Tipo | Datos |
 |---|---|---|
-| Telegram account | Telegram API | Token obtenido de @BotFather. |
-| Notion account | Notion API | Internal Integration Secret. |
-| Gemini API | Header Auth | Nombre: `x-goog-api-key`. Valor: API Key de Gemini. |
-| Whisper | Header Auth | Nombre: `x-api-key`. Valor: clave del servidor Whisper. |
+| Telegram account | Telegram API | Token de @BotFather |
+| Notion account | Notion API | Internal Integration Secret |
+| Gemini API | Header Auth | Nombre: x-goog-api-key, valor: tu API key de Gemini |
+| Whisper | Header Auth | Nombre: x-api-key, valor: la clave de tu servidor Whisper |
 
-### Configuraciones adicionales del workflow
+En el nodo Transcribir (Whisper), cambia la URL por la de tu servidor (`https://<tu-servidor>/transcribe`).
 
-1. En el nodo **Transcribir (Whisper)**, modifica la URL y coloca la dirección de tu servidor:
+En los nodos Consultar Agenda, Consultar mi agenda, Create a database page y Guardar Sesiones, vuelve a elegir tus bases de Notion en el campo de la base de datos.
 
-```text
-https://<tu-servidor>/transcribe
-```
+Activa el workflow.
 
-2. En los siguientes nodos, selecciona las bases de datos correspondientes de tu espacio de trabajo de Notion:
-   - Consultar Agenda.
-   - Consultar mi agenda.
-   - Create a database page.
-   - Guardar Sesiones.
+## 5. Variables de entorno de n8n
 
-3. Verifica que las credenciales estén correctamente asignadas.
-4. Guarda los cambios.
-5. Activa el workflow.
+Estas variables se configuran en la instancia de n8n, no en el workflow.
 
-## 5. Configurar las variables de entorno de n8n
-
-Las siguientes variables deben configurarse directamente en la instancia de n8n y no dentro del workflow.
-
-| Variable | Ejemplo | Descripción |
+| Variable | Ejemplo | Para qué sirve |
 |---|---|---|
-| `WEBHOOK_URL` | `https://tu-n8n.up.railway.app/` | URL pública HTTPS utilizada por Telegram para enviar mensajes. |
-| `GENERIC_TIMEZONE` | `America/Guayaquil` | Zona horaria utilizada por n8n. |
-| `TZ` | `America/Guayaquil` | Zona horaria del sistema. |
-| `N8N_ENCRYPTION_KEY` | Una cadena aleatoria larga | Clave utilizada para cifrar las credenciales almacenadas. |
+| WEBHOOK_URL | `https://tu-n8n.up.railway.app/` | URL pública con HTTPS. Telegram la usa para enviar los mensajes |
+| GENERIC_TIMEZONE | `America/Guayaquil` | Zona horaria de n8n |
+| TZ | `America/Guayaquil` | Zona horaria del sistema |
+| N8N_ENCRYPTION_KEY | una cadena aleatoria larga | Cifra las credenciales guardadas. No la cambies después de crear credenciales |
 
-> **Importante:** No cambies `N8N_ENCRYPTION_KEY` después de crear las credenciales, ya que podrías perder el acceso a ellas.
+Las claves de Telegram, Notion, Gemini y Whisper no van en variables de entorno: se guardan como credenciales de n8n (paso 4).
 
-Las claves de Telegram, Notion, Gemini y Whisper deben almacenarse como credenciales dentro de n8n, no como variables de entorno.
+## Desplegar en Railway
 
-## 6. Desplegar en Railway
+1. Crea un proyecto en Railway con la plantilla de n8n.
+2. En Variables, agrega las variables de la tabla anterior. WEBHOOK_URL es el dominio público que Railway le asigna al servicio.
+3. Abre n8n en ese dominio y sigue el paso 4.
 
-1. Ingresa a [Railway](https://railway.com/).
-2. Crea un nuevo proyecto utilizando la plantilla de n8n.
-3. Despliega el servicio.
-4. Accede a la sección **Variables**.
-5. Agrega las variables de entorno indicadas anteriormente.
-6. Configura `WEBHOOK_URL` con el dominio público HTTPS asignado por Railway.
-7. Abre n8n desde el dominio generado.
-8. Importa el workflow y configura las credenciales siguiendo los pasos anteriores.
-9. Activa el workflow.
+## Cómo probarlo
 
----
+1. Con el workflow activo, escribe `/start` al bot.
+2. Envía una nota de voz, por ejemplo: «Tengo que entregar el informe de bases de datos el jueves, me toma unas tres horas».
+3. Revisa la propuesta y presiona Guardar.
+4. Abre Notion: la tarea aparece en Tareas y sus sesiones en Sesiones de Trabajo.
 
-# 🧪 Cómo probar el proyecto
+## Notas
 
-Una vez configurado y activado el workflow, sigue estos pasos:
-
-1. Abre Telegram y busca tu bot.
-2. Envía el comando `/start`.
-3. El bot mostrará el mensaje de bienvenida y las opciones disponibles.
-4. Envía una nota de voz con una tarea. Por ejemplo:
-
-   > Tengo que entregar el informe de bases de datos el jueves, me toma unas tres horas.
-
-5. Whisper transcribirá el mensaje de voz.
-6. Gemini analizará la información y generará una propuesta de planificación.
-7. El bot consultará la agenda existente y propondrá sesiones de trabajo.
-8. Revisa la propuesta enviada por el bot.
-9. Presiona el botón **Guardar** para confirmar.
-10. Ingresa a Notion y verifica que la tarea aparezca en la base Tareas y que sus sesiones estén registradas en Sesiones de Trabajo.
-
-También puedes enviar las tareas directamente mediante mensajes de texto.
-
-## 📝 Consideraciones importantes
-
-- **Memoria del bot:** El sistema utiliza datos estáticos del workflow para recordar las tareas pendientes de cada chat. n8n conserva estos datos en las ejecuciones de producción. Si se utiliza el botón `Test workflow`, el bot no recordará la información entre mensajes. Por ello, las pruebas deben realizarse con el workflow activado y enviando mensajes desde Telegram.
-
-- **Un solo webhook por bot:** No se debe utilizar el mismo token de Telegram en varios workflows activos simultáneamente. Si otro workflow utiliza el mismo bot, es necesario desactivarlo.
-
-- **Fechas pasadas:** Si el usuario proporciona una fecha límite que ya pasó, el bot solicitará una nueva fecha.
-
-- **Aprobación del usuario:** Las tareas y sesiones propuestas solo se guardan en Notion después de que el usuario presiona el botón Guardar.
-
-- **Disponibilidad:** La planificación considera las sesiones existentes en Notion y valida que las nuevas sesiones no presenten conflictos de horario.
-
----
-
-# 🎯 Objetivo del proyecto
-
-Facilitar la organización y planificación de actividades personales o académicas mediante inteligencia artificial, automatizando el proceso de registro de tareas y distribución del tiempo de trabajo.
-
-**Voice-to-Notion Task Copilot** integra reconocimiento de voz, procesamiento de lenguaje natural, automatización de procesos y gestión de información para ofrecer una experiencia sencilla, eficiente y accesible desde Telegram.
-
----
-
-**Proyecto académico – Grupo 8 | CIAP**
+- **Memoria solo en producción:** el bot recuerda las tareas pendientes de cada chat en los datos estáticos del workflow. n8n solo guarda esos datos en ejecuciones de producción. Con el botón "Test workflow" el bot no recuerda nada entre mensajes, así que para probar hay que activar el workflow y escribirle desde Telegram.
+- **Un solo webhook por bot:** si otro workflow usa el mismo token de Telegram, desactívalo.
+- **Fechas pasadas:** si la fecha límite que dice el usuario ya pasó, el bot pregunta otra.
