@@ -11,8 +11,6 @@ Proyecto del Grupo 8, CIAP.
 - Nahim Díaz
 - Valeria Quimí
 
-  
-**Video demo:** [enlace o ruta al video]
 
 ## Qué hace
 
