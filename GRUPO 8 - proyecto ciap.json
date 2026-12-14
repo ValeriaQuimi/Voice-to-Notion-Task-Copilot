@@ -12,15 +12,15 @@
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.5,
       "position": [
-        5776,
-        3632
+        5296,
+        2384
       ],
       "id": "272bb8a7-bc82-4697-8bd6-ca01737e4fee",
       "name": "Telegram Trigger",
       "webhookId": "c173d70e-1864-4392-987b-dc4580add844",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       }
@@ -28,7 +28,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://collaboration-peer-rabbit-acer.trycloudflare.com/transcribe",
+        "url": "http://whisper:8000/transcribe",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
@@ -46,19 +46,21 @@
             }
           ]
         },
-        "options": {}
+        "options": {
+          "timeout": 120000
+        }
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        6656,
-        3328
+        6592,
+        2272
       ],
       "id": "375b830e-c963-4b28-b77e-1875423620d3",
       "name": "Transcribir (Whisper)",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "xieuZqFFKAkat3ov",
+          "id": "ubgOipNvW5knGUU6",
           "name": "Whisper"
         }
       },
@@ -81,16 +83,16 @@
       "type": "n8n-nodes-base.notion",
       "typeVersion": 3,
       "position": [
-        7984,
-        3584
+        7936,
+        3424
       ],
       "id": "ae02e43b-5e8d-44c6-8a95-5b9384c579c3",
       "name": "Consultar Agenda",
       "alwaysOutputData": true,
       "credentials": {
         "notionApi": {
-          "id": "YdCbb75j4LviHHEq",
-          "name": "Notion account"
+          "id": "YXnKNHopfgfmsmqW",
+          "name": "Notion connection final"
         }
       },
       "onError": "continueErrorOutput"
@@ -147,15 +149,15 @@
       "type": "n8n-nodes-base.notion",
       "typeVersion": 3,
       "position": [
-        7312,
-        3936
+        7904,
+        4112
       ],
       "id": "f14f86fb-74b5-473d-8773-5321211d18b5",
       "name": "Create a database page",
       "credentials": {
         "notionApi": {
-          "id": "YdCbb75j4LviHHEq",
-          "name": "Notion account"
+          "id": "YXnKNHopfgfmsmqW",
+          "name": "Notion connection final"
         }
       },
       "onError": "continueErrorOutput"
@@ -200,15 +202,15 @@
       "type": "n8n-nodes-base.notion",
       "typeVersion": 3,
       "position": [
-        7760,
-        3936
+        8352,
+        4128
       ],
       "id": "eca00a9e-4169-49d5-8615-c3ba23649169",
       "name": "Guardar Sesiones",
       "credentials": {
         "notionApi": {
-          "id": "YdCbb75j4LviHHEq",
-          "name": "Notion account"
+          "id": "YXnKNHopfgfmsmqW",
+          "name": "Notion connection final"
         }
       },
       "onError": "continueErrorOutput"
@@ -222,15 +224,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        6224,
-        4128
+        5264,
+        3408
       ],
       "id": "1d24d0e4-5971-4c48-8154-8c251d3e27b1",
       "name": "Responder botón",
       "webhookId": "b4248e8d-efba-4e26-bf19-42f9722e264e",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -245,15 +247,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        6432,
-        3328
+        6400,
+        2272
       ],
       "id": "884d72d7-1b40-4f35-81e0-bb0833adc91e",
       "name": "Descargar audio",
       "webhookId": "3d9be64c-aa60-4822-8217-4a423f880442",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       }
@@ -348,8 +350,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        6000,
-        3632
+        5520,
+        2352
       ],
       "id": "5650d8e3-68db-433d-aafa-f4c7568240c4",
       "name": "Tipo de mensaje"
@@ -365,15 +367,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        6224,
-        3328
+        6208,
+        2272
       ],
       "id": "9fd44862-e34e-4919-9ddc-27ac6b136a19",
       "name": "Avisar procesando",
       "webhookId": "ab699e9d-ed3e-4150-aa05-801606788ff3",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -466,8 +468,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        6224,
-        3632
+        5472,
+        3088
       ],
       "id": "68191753-d0bd-43a8-93f9-3c51b64d53c4",
       "name": "Comando"
@@ -489,16 +491,16 @@
       "type": "n8n-nodes-base.notion",
       "typeVersion": 3,
       "position": [
-        6656,
-        3856
+        5744,
+        3280
       ],
       "id": "77ffb05e-3c50-4a95-a7f4-d63474e26c75",
       "name": "Consultar mi agenda",
       "alwaysOutputData": true,
       "credentials": {
         "notionApi": {
-          "id": "YdCbb75j4LviHHEq",
-          "name": "Notion account"
+          "id": "YXnKNHopfgfmsmqW",
+          "name": "Notion connection final"
         }
       },
       "onError": "continueErrorOutput"
@@ -510,8 +512,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6896,
-        3744
+        5936,
+        3264
       ],
       "id": "2ee6f23d-2f3d-497c-8a01-e8e53a9c6699",
       "name": "Formatear agenda",
@@ -528,15 +530,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        7104,
-        3856
+        6176,
+        3088
       ],
       "id": "8fc7e1f2-1a57-4ba6-9046-76160d16faa4",
       "name": "Enviar agenda",
       "webhookId": "d967b24a-3281-452d-ba74-e463bdc72a7c",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -585,15 +587,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        6432,
-        3488
+        5728,
+        2944
       ],
       "id": "aa256aab-701a-4bb9-9957-b2cc6e8a1fed",
       "name": "Bienvenida",
       "webhookId": "03620e41-b245-4354-92ae-e9db64112b60",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -606,8 +608,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6432,
-        3632
+        5744,
+        3104
       ],
       "id": "03abd79f-5b8d-4218-ae3b-8317a5f1aa1d",
       "name": "Cancelar por comando"
@@ -623,15 +625,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        6656,
-        3632
+        5920,
+        3104
       ],
       "id": "9735c279-3f27-4799-8bbc-56df34e4b82c",
       "name": "Avisar cancelado",
       "webhookId": "da7f5fa9-a736-4935-a5dd-5a7dca5e0f6e",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -645,15 +647,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        6432,
-        3776
+        5744,
+        3456
       ],
       "id": "e267feed-77d7-4328-a50e-b3dc3d41e1e8",
       "name": "Escribiendo...",
       "webhookId": "3030e770-3361-4fb3-ba01-608edeb79d43",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -670,15 +672,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        6224,
-        4432
+        5248,
+        3120
       ],
       "id": "9b28d92a-4bb6-479f-8130-23cd2f858f74",
       "name": "Formato no soportado",
       "webhookId": "859fe3ba-783b-45b6-9bcf-9d06b0ffcf88",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -691,8 +693,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6880,
-        3488
+        6720,
+        2960
       ],
       "id": "1db1510c-ec38-4d49-befa-4f16a7c193ff",
       "name": "Cargar contexto",
@@ -716,14 +718,14 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        7104,
-        3488
+        6944,
+        2960
       ],
       "id": "a264cc34-75ab-44cb-8b0f-f06cf7eaa663",
       "name": "IA Extractora",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "kpa63PCEIOdhGMSL",
+          "id": "ggWSG8UMRk3XFCBt",
           "name": "Gemini API"
         }
       },
@@ -736,8 +738,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        7312,
-        3488
+        7136,
+        2960
       ],
       "id": "a0535122-4038-4987-9fd7-c9d408135b5e",
       "name": "Interpretar respuesta",
@@ -827,8 +829,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        7536,
-        3488
+        7344,
+        2928
       ],
       "id": "22ae1bc0-d710-4f8c-bbc7-a88c9ae44826",
       "name": "Siguiente paso"
@@ -844,15 +846,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        7760,
-        3264
+        8080,
+        2336
       ],
       "id": "8a3b57d9-626b-4c6b-a05e-008c777972af",
       "name": "Responder chat",
       "webhookId": "39cff973-4392-4ee2-9d5f-0a6b681219bd",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -910,15 +912,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        7760,
-        3424
+        8320,
+        2336
       ],
       "id": "bd665260-8177-454d-bd60-6c12fb77623c",
       "name": "Pedir datos faltantes",
       "webhookId": "34711929-0a28-41e9-9ac1-1c3eb398a2df",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -935,15 +937,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        7760,
-        3584
+        8576,
+        2336
       ],
       "id": "1a2562f2-88c2-4034-994d-9a66bf8f8773",
       "name": "Avisar planificando",
       "webhookId": "7bd65fba-e536-4453-9472-2ca2a7f67e3b",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -956,8 +958,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        8192,
-        3584
+        8128,
+        3424
       ],
       "id": "46fe8941-376e-479b-846f-f7f2f69479cf",
       "name": "Preparar Contexto",
@@ -981,14 +983,14 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        8416,
-        3584
+        8320,
+        3424
       ],
       "id": "b69a7053-5300-43be-8e8e-22972cbac710",
       "name": "IA Planificadora",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "kpa63PCEIOdhGMSL",
+          "id": "ggWSG8UMRk3XFCBt",
           "name": "Gemini API"
         }
       },
@@ -1001,8 +1003,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        8640,
-        3584
+        8528,
+        3424
       ],
       "id": "6e023576-3ae1-4b42-9471-e6cd5fed20a4",
       "name": "Validar Planificación",
@@ -1060,15 +1062,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        8864,
-        3584
+        8736,
+        3424
       ],
       "id": "3a8f0dae-893d-4253-bf26-5c093210e32b",
       "name": "Pedir confirmación",
       "webhookId": "9122ba4f-d86b-4898-9b88-c1b2ea7fd55f",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       }
@@ -1084,15 +1086,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        7984,
-        3104
+        7056,
+        3520
       ],
       "id": "022ca6a0-1c04-4b26-a33e-355f72b7c723",
       "name": "Avisar error",
       "webhookId": "b35f7986-674a-4532-ba92-902b661815b4",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -1254,8 +1256,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        6432,
-        4128
+        5088,
+        4032
       ],
       "id": "ce11caae-9333-4e1a-9214-49d96330c102",
       "name": "Acción del botón"
@@ -1267,8 +1269,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6656,
-        4528
+        5328,
+        4448
       ],
       "id": "6b742581-ef79-4cf7-b7ee-6c0205300a2a",
       "name": "Replanificar",
@@ -1303,8 +1305,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        6880,
-        4528
+        5520,
+        4352
       ],
       "id": "3b785a71-968c-4a1a-8d1d-94b54d5784fc",
       "name": "¿Sigue vigente?"
@@ -1320,15 +1322,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        7104,
-        4528
+        5776,
+        4256
       ],
       "id": "b375c0d3-c301-4313-9ab6-546c19d41e5b",
       "name": "Avisar otra propuesta",
       "webhookId": "755ee3d9-4525-4cbf-ae88-122cab8b6465",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -1345,15 +1347,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        6656,
-        4672
+        5328,
+        4272
       ],
       "id": "3abba110-ac45-4125-bd37-ce28bf5ce47a",
       "name": "Marcar respuesta",
       "webhookId": "3349ad0f-0169-404b-86b7-09cb13951a4e",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -1366,8 +1368,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6656,
-        4816
+        5328,
+        4624
       ],
       "id": "21326b59-7f25-4b52-a284-8e6256bb7e28",
       "name": "Indicación de edición",
@@ -1384,15 +1386,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        6880,
-        4816
+        5568,
+        4512
       ],
       "id": "8a9b7d10-2627-46e4-8b6a-c9ab599db541",
       "name": "Mostrar indicación",
       "webhookId": "75ef381b-1c9c-485d-9d65-bb839f65041c",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -1427,8 +1429,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        6880,
-        4256
+        5536,
+        3968
       ],
       "id": "f098139b-f760-4482-889c-e81580cc3621",
       "name": "¿Edición vigente?"
@@ -1491,15 +1493,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        7104,
-        4208
+        5728,
+        3888
       ],
       "id": "a04dd3eb-fd67-43db-a60f-8ed8db23911e",
       "name": "Menú de edición",
       "webhookId": "c92ad4ce-910c-4549-974d-9e74fc9adc5e",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -1516,15 +1518,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        6656,
-        3968
+        7248,
+        4144
       ],
       "id": "f6247622-fb5e-4a26-99ac-ce4e74f436e6",
       "name": "Avisar guardando",
       "webhookId": "edb30ffa-6310-4d0d-b949-05c8f5d355cb",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -1537,8 +1539,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6880,
-        3968
+        7440,
+        4144
       ],
       "id": "8e40cb01-c7d2-4e89-95c9-c4159fcf47de",
       "name": "Cargar plan",
@@ -1573,8 +1575,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        7104,
-        3968
+        7648,
+        4128
       ],
       "id": "141f9fb3-4dfd-4c12-972e-265a6786dd64",
       "name": "¿Plan vigente?"
@@ -1590,15 +1592,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        7312,
-        4112
+        7520,
+        4384
       ],
       "id": "4a99296e-c683-469d-ac06-d78ad8ee280f",
       "name": "Plan no vigente",
       "webhookId": "9d9897fd-c322-4e95-a223-b0bf23b80897",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -1611,8 +1613,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        7536,
-        3936
+        8128,
+        4128
       ],
       "id": "b8ac759e-fc94-418a-8959-25fdd037bfa1",
       "name": "Separar Sesiones",
@@ -1625,8 +1627,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        7984,
-        3936
+        8544,
+        4112
       ],
       "id": "1e4cbed7-5b27-4e2a-a095-c4a16e714e9e",
       "name": "Resumen guardado",
@@ -1643,15 +1645,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        8192,
-        3936
+        8816,
+        4080
       ],
       "id": "b16e2e0c-9158-4bdc-9e31-ab6c951e6976",
       "name": "Confirmar guardado",
       "webhookId": "7d68abdc-e072-465f-8609-d5e89523136f",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
@@ -1664,8 +1666,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6656,
-        4256
+        5328,
+        3984
       ],
       "id": "5b3a2a39-ef74-400c-9465-7471845bb756",
       "name": "Preparar edición",
@@ -1678,8 +1680,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6656,
-        4384
+        5328,
+        4128
       ],
       "id": "d5f83f1b-343e-476f-a91f-34fdd0039e74",
       "name": "Cancelar plan",
@@ -1696,28 +1698,187 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        6880,
-        4384
+        5536,
+        4128
       ],
       "id": "aa1df4be-c93d-4a35-ab36-787315435c4c",
       "name": "Marcar cancelada",
       "webhookId": "68272be4-5876-4632-8a8f-262335a799de",
       "credentials": {
         "telegramApi": {
-          "id": "iqXMtPYpjfXLrxpf",
+          "id": "rHmZ8hqZAk0gjUH1",
           "name": "Telegram account"
         }
       },
       "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## 4. Interpretación del mensaje\n**Cargar contexto** recupera la memoria del chat (tareas pendientes e historial). **IA Extractora** (Gemini con salida estructurada) identifica tareas, fechas, duración y prioridad. **Interpretar respuesta** decide si conversar, preguntar o planificar.",
+        "height": 448,
+        "width": 832,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6688,
+        2784
+      ],
+      "typeVersion": 1,
+      "id": "82ed0b22-8df7-46f1-ace9-bdcda7c7ec1a",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## 6. Planificación de tareas\nConsulta la agenda en Notion. **IA Planificadora** reparte cada tarea en sesiones y **Validar Planificación** evita choques de horario y respeta la fecha límite. Envía la propuesta con los botones Guardar, Editar, Otra propuesta y Cancelar.",
+        "height": 400,
+        "width": 1168,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        7808,
+        3296
+      ],
+      "typeVersion": 1,
+      "id": "51a17129-9c1a-46d5-9c5e-cef4155770c3",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## 8. Botones: edición y replanificación\n**Acción del botón** identifica qué botón se tocó: abre el menú de edición, pide otra propuesta, cancela o procesa una respuesta rápida. Si el botón es de una propuesta vieja, avisa que ya no está vigente.",
+        "height": 1072,
+        "width": 912,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5024,
+        3760
+      ],
+      "typeVersion": 1,
+      "id": "26deca6c-7126-4b84-8d38-2d25227c286c",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Recepción de mensajes\nEl **Telegram Trigger** recibe todo lo que llega al bot y **Tipo de mensaje** lo separa en: nota de voz, texto, botón presionado u otro formato (fotos, stickers).",
+        "height": 448,
+        "width": 528,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5200,
+        2208
+      ],
+      "typeVersion": 1,
+      "id": "91e5637c-d4c6-4971-8177-2b0aa7a26b06",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## 2. Procesamiento de audio\nAvisa al usuario que el audio se está procesando, lo descarga de Telegram y lo transcribe con **Whisper**.",
+        "height": 320,
+        "width": 672,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6128,
+        2144
+      ],
+      "typeVersion": 1,
+      "id": "9456f327-b37f-438e-9136-06298a69844b",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Comandos y navegación\nAtiende el menú fijo y los comandos: **/start** (bienvenida y menú), **/agenda** (sesiones de los próximos 7 días en Notion) y **/cancelar**. Cualquier otro texto pasa a la IA.",
+        "height": 848,
+        "width": 1296,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5168,
+        2848
+      ],
+      "typeVersion": 1,
+      "id": "8f821949-96d8-444d-ace6-56dcd70fec9a",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## 5. Respuestas al usuario\nResponde mensajes generales, pide los datos que faltan con botones de respuesta rápida (Hoy, Mañana, Esta semana, Decide tú) o avisa que está armando la planificación.",
+        "height": 352,
+        "width": 784
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        7984,
+        2208
+      ],
+      "typeVersion": 1,
+      "id": "f16ffe96-fb12-4cd4-a56c-e7e682e6891c",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## 7. Guardado en Notion\nAl presionar **Guardar**, crea cada tarea en la base *Tareas* y sus sesiones en *Sesiones de Trabajo*, relacionadas con su tarea. Al final edita el mensaje con el resumen y los links.",
+        "height": 560,
+        "width": 1840,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        7136,
+        3984
+      ],
+      "typeVersion": 1,
+      "id": "d0615590-fc73-49a5-b585-7f7af56a2a32",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "## Gestión de errores\nSi falla Whisper, Gemini o Notion, **Avisar error** le pide al usuario que intente de nuevo.",
+        "height": 352,
+        "width": 496,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6848,
+        3392
+      ],
+      "typeVersion": 1,
+      "id": "8b27134e-90e0-4f7e-b5ed-e4dd3cbf795b",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "# Asistente de planificación - Grupo 8 CIAP\n\nBot de Telegram que convierte notas de voz o mensajes de texto en tareas planificadas en Notion.\n\n### ¿Cómo funciona?\n1. El usuario envía una o varias tareas por texto o audio.\n2. Whisper transcribe el audio y Gemini extrae las tareas.\n3. Si falta información, el bot pregunta con botones de respuesta rápida.\n4. Gemini propone sesiones de trabajo según la agenda de Notion.\n5. El usuario revisa la propuesta y la aprueba, edita o pide otra.\n6. Las tareas y sus sesiones se guardan en Notion.\n\n### Configuración\n- **Telegram:** token del bot creado con @BotFather\n- **Gemini API** y **Whisper:** credenciales Header Auth\n- **Notion:** acceso a las bases *Tareas* y *Sesiones de Trabajo*\n- Activar el workflow: la memoria del chat solo se guarda en ejecuciones de producción.",
+        "height": 760,
+        "width": 460,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4512,
+        2144
+      ],
+      "id": "92b0d434-6036-4bb9-b80a-7893a1fbe47c",
+      "name": "Nota general"
     }
   ],
   "pinData": {
     "Telegram Trigger": [
       {
         "json": {
-          "update_id": 209801736,
-          "callback_query": {
-            "id": "4274252769397193448",
+          "update_id": 209801768,
+          "message": {
+            "message_id": 286,
             "from": {
               "id": 7437627967,
               "is_bot": false,
@@ -1725,49 +1886,20 @@
               "last_name": "Sarmiento",
               "language_code": "es"
             },
-            "message": {
-              "message_id": 219,
-              "from": {
-                "id": 9194709359,
-                "is_bot": true,
-                "first_name": "ciapproyecto",
-                "username": "ciapproyectobot"
-              },
-              "chat": {
-                "id": 7437627967,
-                "first_name": "Ariana",
-                "last_name": "Sarmiento",
-                "type": "private"
-              },
-              "date": 1796838581,
-              "text": "📋 Planificación propuesta (1 tarea)\n\n📌 1. Ensayo sobre el libro Estrella Distante\n📅 Entrega: vie 11/12 · ⚡ alta\n⏱️ 2 h (estimado)\n🗓️ Sesiones:\n  • jue 10/12, 10:00–11:00 — Lectura y bosquejo inicial\n  • vie 11/12, 10:00–11:00 — Redaccion de cuerpo y conclusion\n\n¿Guardo esta planificación en Notion?",
-              "reply_markup": {
-                "inline_keyboard": [
-                  [
-                    {
-                      "text": "✅ Guardar",
-                      "callback_data": "guardar:xeayykvw"
-                    },
-                    {
-                      "text": "✏️ Editar",
-                      "callback_data": "editar:xeayykvw"
-                    }
-                  ],
-                  [
-                    {
-                      "text": "🔄 Otra propuesta",
-                      "callback_data": "otra:xeayykvw"
-                    },
-                    {
-                      "text": "❌ Cancelar",
-                      "callback_data": "cancelar:xeayykvw"
-                    }
-                  ]
-                ]
-              }
+            "chat": {
+              "id": 7437627967,
+              "first_name": "Ariana",
+              "last_name": "Sarmiento",
+              "type": "private"
             },
-            "chat_instance": "-3348380574883743027",
-            "data": "guardar:xeayykvw"
+            "date": 1797219871,
+            "voice": {
+              "duration": 21,
+              "mime_type": "audio/ogg",
+              "file_id": "AwACAgEAAxkBAAIBHmsfZh_zlvgDPDQDMnm09at4WnmPAAKDCQACriz5RB_PeOqvuXZkPQQ",
+              "file_unique_id": "AgADgwkAAq4s-UQ",
+              "file_size": 86116
+            }
           }
         },
         "pairedItem": {
@@ -2424,12 +2556,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "ecb54fc4-1ef1-4be3-8d22-20f99d8ecc27",
+  "versionId": "0a66f12a-178f-4b32-8c51-2796cc5e9006",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "adb820d129c964f07a05f245aea1213ea8a6515cd8f600a39c52d6103214c97b"
+    "instanceId": "d682c9108580c9ef0a81a98d735fe3606bc6d203429c64f60704963bf327e881"
   },
   "nodeGroups": [],
-  "id": "WH3pmKFE4kV1kICX",
+  "id": "BRmfxlY00locyIxz",
   "tags": []
 }
