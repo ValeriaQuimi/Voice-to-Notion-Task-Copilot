@@ -176,3 +176,6 @@ Las claves de Telegram, Notion, Gemini y Whisper no van en variables de entorno:
 - **Memoria solo en producción:** el bot recuerda las tareas pendientes de cada chat en los datos estáticos del workflow. n8n solo guarda esos datos en ejecuciones de producción. Con el botón "Test workflow" el bot no recuerda nada entre mensajes, así que para probar hay que activar el workflow y escribirle desde Telegram.
 - **Un solo webhook por bot:** si otro workflow usa el mismo token de Telegram, desactívalo.
 - **Fechas pasadas:** si la fecha límite que dice el usuario ya pasó, el bot pregunta otra.
+
+## Video Demo 
+**Enlace:** https://drive.google.com/file/d/14rYZgYvcKyc1_hpl6t7rOFyVIBziZmtG/view?usp=sharing
